@@ -6,6 +6,7 @@ Open `index.html` in a browser: no install, no backend. Progress is saved in you
 - Step-by-step animated lessons with M/A marks from the HKEAA marking schemes
 - Interactive diagrams (2D plots, 3D figures), traps, scratchpad, timer
 - Original figures from the HKEAA papers shown under each question that has one (src/figs.js, 322 crops)
+- 3D questions show a side panel: data given in the question, then results that unlock step by step (src/facts3d.js)
 - Weakness dashboard by topic
 
 ## Content

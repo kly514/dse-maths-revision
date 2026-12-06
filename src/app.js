@@ -383,6 +383,11 @@ function openQ(id){
   const vh=$('#visHost');S.vis=null;
   try{
     if(q.visual){S.vis=q.visual(vh,window.DSE)||null}
+    const F3=(window.FACTS3D||{})[q.id];S.f3=null;
+    if(F3){const box=vh.querySelector('.three');if(box){const w=document.createElement('div');w.className='v3wrap';box.parentNode.insertBefore(w,box);w.appendChild(box);
+      const p=document.createElement('aside');p.className='f3';p.setAttribute('aria-label','Data for the 3D diagram');
+      p.innerHTML=`<div class="f3h">📌 Given</div><ul>${F3.given.map(t=>`<li><span>${fmt(t)}</span></li>`).join('')}</ul><div class="f3h">🧮 Found in the steps</div><ul class="f3f">${F3.found.map(([k,t])=>`<li data-k="${k}"><span class="f3s">S${k+1}</span><span>${fmt(t)}</span></li>`).join('')}</ul>`;
+      w.appendChild(p);typeset(p);S.f3=p}}
     if(q.formulae){const f=document.createElement('div');f.className='formula';f.innerHTML=`<div style="background:none;padding:0;font-weight:700">🧾 Key formulae</div>`+q.formulae.map(x=>`<div>${x}</div>`).join('');vh.appendChild(f);typeset(f)}
     if(!q.visual&&!q.formulae)vh.innerHTML='<p class="empty">Follow the animated steps on the right.</p>';
   }catch(err){vh.innerHTML+=`<p class="empty">Visual could not load (${esc(err.message)}).</p>`;console.error(err)}
@@ -424,6 +429,7 @@ function show(i,animate){
   const cur=document.querySelector('#timeline .tl.cur');if(cur&&cur.scrollIntoView)cur.parentElement.scrollTo({left:cur.offsetLeft-cur.parentElement.clientWidth/2,behavior:'smooth'});
   $('#pPrev').disabled=i===0;$('#pFirst').disabled=i===0;$('#pNext').disabled=i===n-1&&revealed;
   if(S.vis&&S.vis.onStep){try{S.vis.onStep(i,s.hl||'',false)}catch(e){console.error(e)}}
+  if(S.f3){S.f3.querySelectorAll('.f3f li').forEach(li=>{const k=+li.dataset.k;li.classList.toggle('on',k<i||(k===i&&revealed));li.classList.toggle('new',k===i&&revealed)})}
   return {dur,revealed};
 }
 function setMeter(v,tot,flash){const p=Math.min(100,v/tot*100);$('#mbarI').style.width=p+'%';$('#mTxt').textContent=`${v}/${tot}`;
