@@ -1,0 +1,33 @@
+/* ===================== 2018 DSE · PAPER 1 (Q18–19) ===================== */
+QUESTION_BANK.push(
+P1(2018,18,'B',8,{title:'Two vertices and a circumcentre',topic:'Functions & Graphs (Quadratic)',qtype:['Long calculation','Explain / justify'],concepts:['partial variation','completing the square','transformation of graphs','angle in semicircle','perpendicular lines'],
+  question:R`It is given that $f(x)$ partly varies as $x^2$ and partly varies as $x$. Suppose that $f(2)=60$ and $f(3)=99$.<div class="part"><b>(a)</b><div>Find $f(x)$. <span class="pm">(3 marks)</span></div></div><div class="part"><b>(b)</b><div>Let $Q$ be the vertex of the graph of $y=f(x)$ and $R$ be the vertex of the graph of $y=27-f(x)$.<br>(i) Using the method of completing the square, find the coordinates of $Q$.<br>(ii) Write down the coordinates of $R$.<br>(iii) The coordinates of $S$ are $(56,0)$. Let $P$ be the circumcentre of $\Delta QRS$. Describe the geometric relationship between $P$, $Q$ and $R$. Explain your answer. <span class="pm">(5 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Form',marks:'1A',hl:'a',body:R`$f(x)=ax^2+bx$, $a,b$ non-zero constants.`,concepts:['partial variation']},
+    {part:'a',title:'Substitute',marks:'1M',hl:'a',body:R`$4a+2b=60$ and $9a+3b=99$.`},
+    {part:'a',title:'Solve',marks:'1A',hl:'a',body:R`$a=3$, $b=24$: $f(x)=3x^2+24x$.`},
+    {part:'b',title:'(i) Complete the square',marks:'1M',hl:'i',body:R`$3(x^2+8x+16-16)=3(x+4)^2-48$`,concepts:['completing the square']},
+    {part:'b',title:'(i) Q',marks:'1A',hl:'i',body:R`$Q=(-4,-48)$`},
+    {part:'b',title:'(ii) R',marks:'1M',hl:'ii',body:R`$y=27-f(x)=-3(x+4)^2+75$: $R=(-4,75)$.`,concepts:['transformation of graphs']},
+    {part:'b',title:'(iii) ∠QSR = 90°',marks:'1M',hl:'iii',body:R`Slope $QS=\dfrac{-48}{-60}=\dfrac45$, slope $RS=\dfrac{75}{-60}=-\dfrac54$. Product $=-1$, so $\angle QSR=90^\circ$.`,concepts:['perpendicular lines']},
+    {part:'b',title:'(iii) Conclusion',marks:'1A',hl:'iii',body:R`So $QR$ is a diameter of the circumcircle of $\Delta QRS$ (converse of ∠ in semicircle). Hence $P$ is the <b>mid-point of $QR$</b>, i.e. $P=(-4,13.5)$.`,concepts:['angle in semicircle']}],
+  visual(host,{Plot}){let h='a';const p=Plot(host,{xmin:-125,xmax:120,ymin:-70,ymax:95,equal:true});p.scene=X=>{X.fn(x=>3*x*x+24*x,{color:'#2563eb',w:2.5});if(h!=='a'&&h!=='i')X.fn(x=>27-3*x*x-24*x,{color:'#16a34a',w:2.5});X.pt([-4,-48],'Q(−4, −48)');if(h==='ii'||h==='iii')X.pt([-4,75],'R(−4, 75)');if(h==='iii'){X.poly([[-4,-48],[56,0],[-4,75]],{color:'#f59e0b',w:2});X.circle([-4,13.5],61.5,{color:'#dc2626',dash:true});X.pt([56,0],'S(56, 0)');X.pt([-4,13.5],'P',{lc:'#dc2626'});X.rightAngle([-4,-48],[56,0],[-4,75])}};return {onStep(i,hl){h=hl||'a';p.draw()}}}}),
+P1(2018,19,'B',12,{title:'Tangent line and in-circle',topic:'Equations of Circles',qtype:['Long calculation','Explain / justify'],concepts:['equation of circle','tangent to a circle','discriminant','in-centre','angle bisector'],
+  question:R`The coordinates of the centre of the circle $C$ are $(8,2)$. Denote the radius of $C$ by $r$. Let $L$ be the straight line $kx-5y-21=0$, where $k$ is a constant. It is given that $L$ is a tangent to $C$.<div class="part"><b>(a)</b><div>Find the equation of $C$ in terms of $r$. Hence, express $r^2$ in terms of $k$. <span class="pm">(4 marks)</span></div></div><div class="part"><b>(b)</b><div>$L$ passes through the point $D(18,39)$.<br>(i) Find $r$.<br>(ii) It is given that $L$ cuts the $y$-axis at the point $E$. Let $F$ be a point such that $C$ is the inscribed circle of $\Delta DEF$. Is $\Delta DEF$ an obtuse-angled triangle? Explain your answer. <span class="pm">(8 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Equation of C',marks:'1A',hl:'a',body:R`$(x-8)^2+(y-2)^2=r^2$`,concepts:['equation of circle']},
+    {part:'a',title:'Substitute L',marks:'1M',hl:'a',body:R`$y=\dfrac{kx-21}{5}$: $(k^2+25)x^2+(-62k-400)x+2561-25r^2=0$`},
+    {part:'a',title:'Δ = 0',marks:'1M',hl:'a',body:R`$(-62k-400)^2-4(k^2+25)(2561-25r^2)=0$`,concepts:['tangent to a circle','discriminant']},
+    {part:'a',title:'r²',marks:'1A',hl:'a',body:R`$r^2=\dfrac{64k^2-496k+961}{k^2+25}=\dfrac{(8k-31)^2}{k^2+25}$`},
+    {part:'b',title:'(i) k from D',marks:'1M',hl:'b',body:R`$18k-5(39)-21=0\Rightarrow k=12$`},
+    {part:'b',title:'(i) Use (a)',marks:'1M',hl:'b',body:R`$r^2=\dfrac{64(144)-496(12)+961}{169}=\dfrac{4225}{169}$`},
+    {part:'b',title:'(i) r',marks:'1A',hl:'b',try:'r = ?',ans:5,body:R`$r=5$`},
+    {part:'b',title:'(ii) E and the in-centre',marks:'1M',hl:'b',body:R`$E=\left(0,-\dfrac{21}5\right)$. The centre $G(8,2)$ is the in-centre of $\Delta DEF$, so $DG$, $EG$ bisect the angles at $D$ and $E$.`,concepts:['in-centre','angle bisector']},
+    {part:'b',title:'(ii) Half-angle at D',marks:'1M',hl:'b',body:R`$DG=\sqrt{10^2+37^2}=\sqrt{1469}$; $\sin\angle EDG=\dfrac{5}{\sqrt{1469}}\Rightarrow\angle EDG\approx7.496^\circ$`},
+    {part:'b',title:'(ii) Half-angle at E',marks:'1M',hl:'b',body:R`$EG=\dfrac{\sqrt{2561}}{5}$; $\sin\angle DEG=\dfrac{25}{\sqrt{2561}}\Rightarrow\angle DEG\approx29.604^\circ$`},
+    {part:'b',title:'(ii) ∠DFE',marks:'1M',hl:'b',body:R`$\angle DFE=180^\circ-2(7.496^\circ)-2(29.604^\circ)\approx105.8^\circ$`},
+    {part:'b',title:'(ii) Conclusion',marks:'1A',hl:'b',body:R`$105.8^\circ>90^\circ$: $\Delta DEF$ <b>is</b> obtuse-angled.`}],
+  visual(host,{Plot}){let h='a';const G=[8,2],D=[18,39],E=[0,-4.2];
+    const side=(P)=>{const dx=G[0]-P[0],dy=G[1]-P[1],d=Math.hypot(dx,dy),a=Math.asin(5/d);const b0=Math.atan2(dy,dx);const c1=[Math.cos(b0+a),Math.sin(b0+a)],c2=[Math.cos(b0-a),Math.sin(b0-a)];return [c1,c2]};
+    const [d1,d2]=side(D),[e1,e2]=side(E);const isect=(P,u,Q,v)=>{const den=u[0]*v[1]-u[1]*v[0];const t=((Q[0]-P[0])*v[1]-(Q[1]-P[1])*v[0])/den;return [P[0]+t*u[0],P[1]+t*u[1]]};
+    const dirDE=[E[0]-D[0],E[1]-D[1]],n=Math.hypot(...dirDE),uDE=[dirDE[0]/n,dirDE[1]/n];const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];const dO=Math.abs(cross(d1,uDE))<1e-6||Math.abs(d1[0]*uDE[0]+d1[1]*uDE[1]-1)<1e-6?d2:d1;const eO=Math.abs(e1[0]*(-uDE[0])+e1[1]*(-uDE[1])-1)<1e-6?e2:e1;const F=isect(D,dO,E,eO);
+    const p=Plot(host,{xmin:-24,xmax:50,ymin:-8,ymax:43,equal:true});p.scene=X=>{X.line(12,-5,-21,{color:'#2563eb',w:2});X.circle(G,5,{color:'#16a34a',w:2});X.pt(G,'G(8, 2)');X.pt(D,'D(18, 39)');X.pt(E,'E');if(h==='b'){X.poly([D,E,F],{fill:'#f59e0b',op:.15,color:'#b45309',w:2});X.seg(D,G,{color:'#94a3b8',dash:true});X.seg(E,G,{color:'#94a3b8',dash:true});X.pt(F,'F',{lc:'#dc2626',lx:10,ly:14});X.text([24,-5],'∠DFE ≈ 105.8°',{upright:true,color:'#dc2626'})}};return {onStep(i,hl){h=hl||'a';p.draw()}}}})
+);
