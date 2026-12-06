@@ -6174,6 +6174,170 @@ MC12(45,{title:'Add the mean as a new datum',topic:'Measures of Dispersion',conc
     {title:'Variance',body:R`Sum of squared deviations is unchanged but now divided by $101$: $v_2=\dfrac{100}{101}v_1$, which differs unless all data are equal (III ✗). Answer <b>A</b>`,concepts:['variance'],traps:['thinking a zero deviation leaves the variance the same']}]})
 );
 
+/* ===================== PRACTICE PAPER · PAPER 1 (Q1–9) ===================== */
+QUESTION_BANK.push(
+P1('PP',1,'A1',3,{title:'Indices: power of a product over a product',topic:'Laws of Indices',qtype:['Short calculation'],concepts:['laws of indices','negative indices'],
+  question:R`Simplify $\dfrac{(m^5n^{-2})^6}{m^4n^{-3}}$ and express your answer with positive indices. <span class="pm">(3 marks)</span>`,
+  steps:[{title:'Expand the bracket',marks:'1M',body:R`$\dfrac{m^{30}n^{-12}}{m^4n^{-3}}$`,why:R`1M for $(ab)^p=a^pb^p$ or $(a^p)^q=a^{pq}$.`,concepts:['laws of indices']},
+    {title:'Subtract powers',marks:'1M',body:R`$\dfrac{m^{30-4}}{n^{12-3}}$`,concepts:['negative indices']},
+    {title:'Answer',marks:'1A',body:R`$\dfrac{m^{26}}{n^9}$`,traps:['n^{-12} ÷ n^{-3} = n^{-15} (it is n^{-9})','adding 5 + 6 instead of multiplying']}]}),
+P1('PP',2,'A1',3,{title:'Make a the subject (a in the denominator)',topic:'Formulas & Change of Subject',qtype:['Short calculation'],concepts:['change of subject'],
+  question:R`Make $a$ the subject of the formula $\dfrac{5+b}{1-a}=3b$. <span class="pm">(3 marks)</span>`,
+  steps:[{title:'Clear the fraction',marks:'1M',body:R`$5+b=3b(1-a)=3b-3ab$`,why:R`1M for $3b(1-a)$.`,concepts:['change of subject']},
+    {title:'a on one side',marks:'1M',body:R`$3ab=2b-5$`},
+    {title:'Answer',marks:'1A',body:R`$a=\dfrac{2b-5}{3b}$`,why:R`Alternative: $1-a=\dfrac{5+b}{3b}\Rightarrow a=1-\dfrac{5+b}{3b}$.`,traps:['sign slip: 3ab = 5 − 2b']}]}),
+P1('PP',3,'A1',3,{title:'Perfect square, then group',topic:'Factorization (Polynomials)',qtype:['Short calculation'],concepts:['perfect square','grouping'],
+  question:R`Factorize<div class="part"><b>(a)</b><div>$9x^2-42xy+49y^2$,</div></div><div class="part"><b>(b)</b><div>$9x^2-42xy+49y^2-6x+14y$. <span class="pm">(3 marks)</span></div></div>`,
+  steps:[{part:'a',title:'(a − b)²',marks:'1A',body:R`$(3x-7y)^2$`,concepts:['perfect square']},
+    {part:'b',title:'Use (a)',marks:'1M',body:R`$(3x-7y)^2-2(3x-7y)$`,concepts:['grouping']},
+    {part:'b',title:'Common factor',marks:'1A',body:R`$(3x-7y)(3x-7y-2)$`,traps:['writing +2 instead of −2']}]}),
+P1('PP',4,'A1',4,{title:'Marked price from discount and profit',topic:'Percentages',qtype:['Word problem'],concepts:['discount','profit percentage'],
+  question:R`The cost of a chair is $\$360$. If the chair is sold at a discount of $20\%$ on its marked price, then the percentage profit is $30\%$. Find the marked price of the chair. <span class="pm">(4 marks)</span>`,
+  steps:[{title:'Selling price two ways',marks:'1M+1M+1A',body:R`$x(1-20\%)=360(1+30\%)$`,why:R`1M for $x(1-20\%)$ + 1M for $360(1+30\%)$.`,concepts:['discount','profit percentage']},
+    {title:'Answer',marks:'1A',try:'Marked price ($)?',ans:585,body:R`$x=\dfrac{468}{0.8}=\$585$`,traps:['taking the 20% discount on the cost','computing 360 × 1.3 × 1.2']}]}),
+P1('PP',5,'A1',4,{title:'Bottles and cups',topic:'Rate, Ratio & Variations',qtype:['Word problem'],concepts:['ratio','linear equations'],
+  question:R`The ratio of the capacity of a bottle to that of a cup is $4:3$. The total capacity of $7$ bottles and $9$ cups is $11$ litres. Find the capacity of a bottle. <span class="pm">(4 marks)</span>`,
+  steps:[{title:'Two equations',marks:'1A+1A',body:R`$\dfrac xy=\dfrac43$ and $7x+9y=11$`,concepts:['ratio']},
+    {title:'One unknown',marks:'1M',body:R`$7x+9\left(\dfrac{3x}4\right)=11\Rightarrow\dfrac{55x}4=11$`,concepts:['linear equations']},
+    {title:'Answer',marks:'1A',try:'Bottle (litres)?',ans:0.8,tol:0.001,body:R`$x=\dfrac45$ litre`,traps:['using y = 4x/3 (ratio upside down)']}]}),
+P1('PP',6,'A1',4,{title:'Polar points: collinear and area',topic:'Polar Coordinates',qtype:['Short calculation','Explain / justify'],concepts:['polar coordinates','area of triangle'],
+  question:R`In a polar coordinate system, the polar coordinates of the points $A$, $B$ and $C$ are $(13,157^\circ)$, $(14,247^\circ)$ and $(15,337^\circ)$ respectively.<div class="part"><b>(a)</b><div>Let $O$ be the pole. Are $A$, $O$ and $C$ collinear? Explain your answer.</div></div><div class="part"><b>(b)</b><div>Find the area of $\triangle ABC$. <span class="pm">(4 marks)</span></div></div>`,
+  steps:[{part:'a',title:'∠AOC',marks:'1M',body:R`$\angle AOC=337^\circ-157^\circ=180^\circ$`,hl:1},
+    {part:'a',title:'Conclusion',marks:'1A',body:R`A straight angle, so $A$, $O$, $C$ are collinear.`,hl:1},
+    {part:'b',title:'BO ⟂ AC',marks:'1M',body:R`$\angle AOB=247^\circ-157^\circ=90^\circ$, so $BO$ is the height on base $AC$: $\dfrac12(13+15)(14)$`,concepts:['area of triangle'],hl:2},
+    {part:'b',title:'Area',marks:'1A',try:'Area?',ans:196,body:R`$196$`,traps:['using ½ × 13 × 15 × sin 180°'],hl:2}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-18,xmax:18,ymin:-14,ymax:8,equal:true});const P=(r,t)=>[r*Math.cos(t*Math.PI/180),r*Math.sin(t*Math.PI/180)];p.scene=X=>{const A=P(13,157),B=P(14,247),C=P(15,337),O=[0,0];X.seg(O,A,{color:'#2563eb'});X.seg(O,C,{color:'#2563eb'});X.seg(O,B,{color:h>=2?'#dc2626':'#94a3b8',dash:[4,4]});if(h>=2){X.poly([A,B,C],{color:'#16a34a',fill:'#16a34a22'});X.rightAngle(A,O,B)}else X.poly([A,B,C],{color:'#334155'});X.pt(A,'A(13, 157°)');X.pt(B,'B(14, 247°)');X.pt(C,'C(15, 337°)');X.pt(O,'O')};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',7,'A1',4,{title:'Diameter and isosceles triangle in a circle',topic:'Basic Properties of Circles',qtype:['Short calculation'],concepts:['angle in semicircle','angles in the same segment','isosceles triangle'],
+  question:R`In Figure 1, $BD$ is a diameter of the circle $ABCD$. If $AB=AC$ and $\angle BDC=36^\circ$, find $\angle ABD$. <span class="pm">(4 marks)</span>`,
+  steps:[{title:'Angle in semicircle',marks:'1A',body:R`$\angle BCD=90^\circ$, so $\angle CBD=180^\circ-90^\circ-36^\circ=54^\circ$`,concepts:['angle in semicircle'],hl:1},
+    {title:'Same segment',marks:'1M',body:R`$\angle BAC=\angle BDC=36^\circ$`,concepts:['angles in the same segment'],hl:2},
+    {title:'Isosceles △ABC',marks:'1M',body:R`$\angle ABC=\dfrac{180^\circ-36^\circ}2=72^\circ$`,concepts:['isosceles triangle'],hl:3},
+    {title:'Answer',marks:'1A',try:'∠ABD (°)?',ans:18,body:R`$\angle ABD=72^\circ-54^\circ=18^\circ$`,traps:['assuming AC passes through the centre'],hl:3}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-1.8,xmax:1.8,ymin:-1.25,ymax:1.25,equal:true,grid:false});const P=t=>[Math.cos(t*Math.PI/180),Math.sin(t*Math.PI/180)];p.scene=X=>{const A=P(114),B=P(-30),C=P(-102),D=P(150);X.circle([0,0],1,{color:'#94a3b8'});X.seg(B,D);X.seg(D,C);X.seg(A,B);X.seg(A,C);if(h>=1){X.seg(B,C,{color:'#dc2626'});X.rightAngle(B,C,D)}X.arc(D,B,C,24,{label:'36°'});if(h>=2)X.arc(A,B,C,24,{label:'36°',color:'#2563eb'});if(h>=3){X.poly([A,B,C],{color:'#16a34a',fill:'#16a34a18'});X.arc(B,A,D,30,{label:'18°',color:'#16a34a'})}X.pt([0,0],'');[[A,'A'],[B,'B'],[C,'C'],[D,'D']].forEach(([q,t])=>X.pt(q,t))};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',8,'A1',5,{title:'Reflect, rotate, perpendicular bisector',topic:'Locus & Equations of Straight Lines',qtype:['Short calculation'],concepts:['reflection','rotation','perpendicular bisector','locus'],
+  question:R`The coordinates of the points $A$ and $B$ are $(-3,4)$ and $(-2,-5)$ respectively. $A'$ is the reflection image of $A$ with respect to the $y$-axis. $B$ is rotated anticlockwise about the origin $O$ through $90^\circ$ to $B'$.<div class="part"><b>(a)</b><div>Write down the coordinates of $A'$ and $B'$.</div></div><div class="part"><b>(b)</b><div>Let $P$ be a moving point in the rectangular coordinate plane such that $P$ is equidistant from $A'$ and $B'$. Find the equation of the locus of $P$. <span class="pm">(5 marks)</span></div></div>`,
+  steps:[{part:'a',title:"A'",marks:'1A',body:R`$A'=(3,4)$`,concepts:['reflection'],hl:1},
+    {part:'a',title:"B'",marks:'1A',body:R`$(x,y)\to(-y,x)$: $B'=(5,-2)$`,concepts:['rotation'],traps:['rotating clockwise: (−5, 2)'],hl:1},
+    {part:'b',title:'Equal distances',marks:'1M+1A',body:R`$(x-3)^2+(y-4)^2=(x-5)^2+(y+2)^2$`,concepts:['locus'],hl:2},
+    {part:'b',title:'Simplify',marks:'1A',body:R`$4x-12y-4=0\Rightarrow x-3y-1=0$`,why:R`Alternative: mid-point $(4,1)$, slope of $A'B'=-3$, so the bisector has slope $\dfrac13$.`,concepts:['perpendicular bisector'],hl:2}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-7,xmax:9,ymin:-6,ymax:5.5,equal:true});p.scene=X=>{const A=[-3,4],B=[-2,-5],A2=[3,4],B2=[5,-2];X.pt(A,'A');X.pt(B,'B');if(h>=1){X.seg(A,A2,{color:'#2563eb',dash:[4,4]});X.seg([0,0],B,{color:'#94a3b8',dash:[4,4]});X.seg([0,0],B2,{color:'#94a3b8',dash:[4,4]});X.pt(A2,"A'",{color:'#2563eb'});X.pt(B2,"B'",{color:'#2563eb'})}if(h>=2){X.seg(A2,B2,{color:'#64748b'});X.line(1,-3,-1,{color:'#dc2626',w:2.5});X.pt([4,1],'(4, 1)',{color:'#dc2626'})}};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',9,'A1',5,{title:'Inter-quartile range with unknown frequencies',topic:'Measures of Dispersion',qtype:['Short calculation','Explain / justify'],concepts:['inter-quartile range','median','frequency table'],
+  question:R`The table shows the distribution of the numbers of online hours spent by a group of children on a certain day.<table class="data"><tr><th>Number of online hours</th><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Number of children</th><td>$r$</td><td>8</td><td>12</td><td>$s$</td></tr></table>It is given that $r$ and $s$ are positive numbers.<div class="part"><b>(a)</b><div>Find the least possible value and the greatest possible value of the inter-quartile range of the distribution.</div></div><div class="part"><b>(b)</b><div>If $r=9$ and the median of the distribution is $3$, how many possible values of $s$ are there? Explain your answer. <span class="pm">(5 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Least IQR',marks:'1M+1A',body:R`If $s$ is huge, both quartiles are $5$ (or if $r$ is huge, both are $2$): IQR $=5-5=0$`,why:'Either case earns the marks.',concepts:['inter-quartile range']},
+    {part:'a',title:'Greatest IQR',marks:'1A',body:R`Largest possible gap: $Q_1=2$, $Q_3=5$, IQR $=5-2=3$`},
+    {part:'b',title:'Median 3',marks:'1M',body:R`Children with $\le3$ hours must outnumber those with more: $9+8>12+s\Rightarrow s<5$`,concepts:['median','frequency table']},
+    {part:'b',title:'Count',marks:'1A',try:'How many values?',ans:4,body:R`$s=1,2,3,4$: $4$ possible values.`,traps:['allowing s = 5 (then median = 3.5)']}]})
+);
+
+/* ===================== PRACTICE PAPER · PAPER 1 (Q10–14) ===================== */
+QUESTION_BANK.push(
+P1('PP',10,'A2',6,{title:'Rebuild f(x) from quotient and remainder',topic:'Polynomials (Remainder & Factor Theorems)',qtype:['Short calculation'],concepts:['division algorithm','remainder theorem','factor theorem'],
+  question:R`Let $f(x)$ be a polynomial. When $f(x)$ is divided by $x-1$, the quotient is $6x^2+17x-2$. It is given that $f(1)=4$.<div class="part"><b>(a)</b><div>Find $f(-3)$. <span class="pm">(3 marks)</span></div></div><div class="part"><b>(b)</b><div>Factorize $f(x)$. <span class="pm">(3 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Remainder',marks:'1M',body:R`By the remainder theorem, the remainder is $f(1)=4$.`,concepts:['remainder theorem'],hl:1},
+    {part:'a',title:'f(x)',marks:'1M',body:R`$f(x)=(x-1)(6x^2+17x-2)+4=6x^3+11x^2-19x+6$`,concepts:['division algorithm'],hl:1},
+    {part:'a',title:'f(−3)',marks:'1A',try:'f(−3)?',ans:0,body:R`$6(-27)+11(9)+57+6=0$`,hl:2},
+    {part:'b',title:'x + 3 is a factor',marks:'1M+1A',body:R`$f(x)=(x+3)(6x^2-7x+2)$`,why:'1M for (x + 3)(ax² + bx + c).',concepts:['factor theorem'],hl:2},
+    {part:'b',title:'Finish',marks:'1A',body:R`$(x+3)(2x-1)(3x-2)$`,hl:3}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-4,xmax:1.6,ymin:-10,ymax:40});p.scene=X=>{X.fn(x=>6*x**3+11*x*x-19*x+6,{color:'#2563eb',w:2.5});if(h>=1)X.pt([1,4],'(1, 4)');if(h>=2)X.pt([-3,0],'x = −3',{color:'#dc2626'});if(h>=3){X.pt([0.5,0],'1/2',{color:'#16a34a'});X.pt([2/3,0],'2/3',{color:'#16a34a'})}};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',11,'A2',6,{title:'Carton cost: partly constant, partly x²',topic:'Rate, Ratio & Variations',qtype:['Short calculation'],concepts:['partial variation','simultaneous equations'],
+  question:R`Let $\$C$ be the cost of manufacturing a cubical carton of side $x\text{ cm}$. It is given that $C$ is partly constant and partly varies as the square of $x$. When $x=20$, $C=42$; when $x=120$, $C=112$.<div class="part"><b>(a)</b><div>Find the cost of manufacturing a cubical carton of side $50\text{ cm}$. <span class="pm">(4 marks)</span></div></div><div class="part"><b>(b)</b><div>If the cost of manufacturing a cubical carton is $\$58$, find the length of a side of the carton. <span class="pm">(2 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Model',marks:'1A',body:R`$C=a+bx^2$, where $a$, $b$ are non-zero constants`,concepts:['partial variation'],hl:1},
+    {part:'a',title:'Substitute',marks:'1M',body:R`$a+400b=42$ and $a+14\,400b=112$`,why:'1M for either substitution.',concepts:['simultaneous equations'],hl:1},
+    {part:'a',title:'Solve',marks:'1A',body:R`$14\,000b=70\Rightarrow b=\dfrac1{200}$, $a=40$`,hl:1},
+    {part:'a',title:'Cost for 50 cm',marks:'1A',try:'Cost ($)?',ans:52.5,tol:0.01,body:R`$40+\dfrac{2\,500}{200}=\$52.5$`,hl:2},
+    {part:'b',title:'Set C = 58',marks:'1M',body:R`$40+\dfrac{x^2}{200}=58\Rightarrow x^2=3\,600$`,hl:3},
+    {part:'b',title:'Side',marks:'1A',try:'Side (cm)?',ans:60,body:R`$x=60$: the side is $60\text{ cm}$`,traps:['keeping x = −60'],hl:3}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-5,xmax:135,ymin:-5,ymax:130});p.scene=X=>{X.fn(x=>40+x*x/200,{color:'#2563eb',w:2.5},[0,130]);X.pt([20,42],'(20, 42)');X.pt([120,112],'(120, 112)');if(h>=1)X.pt([0,40],'a = 40',{color:'#16a34a'});if(h>=2)X.pt([50,52.5],'(50, 52.5)',{color:'#dc2626'});if(h>=3){X.seg([0,58],[60,58],{color:'#f59e0b',dash:[4,4]});X.pt([60,58],'(60, 58)',{color:'#f59e0b'})}};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',12,'A2',7,{title:'Ada and Billy on the road',topic:'Distance–Time Graphs',qtype:['Graph reading','Explain / justify'],concepts:['distance-time graph','average speed','similar triangles'],
+  question:R`Figure 2 shows the graphs for Ada and Billy running on the same straight road between town $P$ and town $Q$ during the period 1:00 to 3:00 in an afternoon. Ada runs at a constant speed from $P$ (0 km at 1:00) to 12 km at 3:00. Billy starts at $Q$ (16 km) at 1:00, rests from 1:32 to 2:03, and reaches 2 km from $P$ at 3:00. The two graphs cross at 2:18. Town $P$ and town $Q$ are $16\text{ km}$ apart.<div class="part"><b>(a)</b><div>How long does Billy rest during the period? <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>How far from town $P$ do Ada and Billy meet during the period? <span class="pm">(3 marks)</span></div></div><div class="part"><b>(c)</b><div>Use average speed during the period to determine who runs faster. Explain your answer. <span class="pm">(2 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Flat part',marks:'1M',body:R`From 1:32 to 2:03: $63-32$`,concepts:['distance-time graph'],hl:1},
+    {part:'a',title:'Answer',marks:'1A',try:'Rest (minutes)?',ans:31,body:R`$31$ minutes`,hl:1},
+    {part:'b',title:'Ada is linear',marks:'1M+1A',body:R`They meet at 2:18, which is $78$ minutes after 1:00. Ada covers $12\text{ km}$ in $120$ minutes: $\dfrac x{78}=\dfrac{12}{120}$`,why:'1M for the ratio 78 : 120.',concepts:['similar triangles'],hl:2},
+    {part:'b',title:'Distance',marks:'1A',try:'Distance from P (km)?',ans:7.8,tol:0.01,body:R`$x=7.8\text{ km}$`,hl:2},
+    {part:'c',title:'Average speeds',marks:'1M',body:R`Ada: $\dfrac{12}2=6\text{ km/h}$. Billy: $\dfrac{16-2}2=7\text{ km/h}$`,concepts:['average speed'],hl:3},
+    {part:'c',title:'Conclusion',marks:'1A',body:R`$7>6$: Billy runs faster (on average).`,why:'Alternatively: same 2 hours, Billy runs 14 km and Ada 12 km.',traps:['using 2 km (Billy\'s final position) as his distance run'],hl:3}],
+  visual(host,{Plot}){let h=0;const L=9.87;const p=Plot(host,{xmin:-10,xmax:130,ymin:-1.5,ymax:17.5});p.scene=X=>{X.fn(t=>t/10,{color:'#2563eb',w:2.5},[0,120]);X.seg([0,16],[32,L],{color:'#dc2626',w:2.5});X.seg([32,L],[63,L],{color:'#dc2626',w:2.5});X.seg([63,L],[120,2],{color:'#dc2626',w:2.5});X.text([100,11.2],'Ada',{color:'#2563eb'});X.text([100,3.6],'Billy',{color:'#dc2626'});[[0,'1:00'],[32,'1:32'],[63,'2:03'],[78,'2:18'],[120,'3:00']].forEach(([t,s])=>X.text([t,-1],s,{upright:true}));if(h>=1){X.seg([32,0],[32,L],{color:'#f59e0b',dash:[4,4]});X.seg([63,0],[63,L],{color:'#f59e0b',dash:[4,4]});X.text([47.5,L+0.8],'31 min',{upright:true,color:'#f59e0b'})}if(h>=2){X.seg([78,0],[78,7.8],{color:'#16a34a',dash:[4,4]});X.pt([78,7.8],'7.8 km',{color:'#16a34a'})}};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',13,'A2',7,{title:'Favourite fruit: bar chart to pie chart',topic:'Statistics (Charts)',qtype:['Short calculation','Explain / justify'],concepts:['bar chart','pie chart','probability'],
+  question:R`The bar chart shows the distribution of the most favourite fruits of the students in a group: Apple $6$, Banana $11$, Orange $5$, Papaya $k$, Pear $10$. Each student has only one most favourite fruit. If a student is randomly selected from the group, then the probability that the most favourite fruit of the selected student is apple is $\dfrac3{20}$.<div class="part"><b>(a)</b><div>Find $k$.</div></div><div class="part"><b>(b)</b><div>Suppose that the distribution is represented by a pie chart.<div class="part"><b>(i)</b><div>Find the angle of the sector representing that the most favourite fruit is orange.</div></div><div class="part"><b>(ii)</b><div>Some new students now join the group and the most favourite fruit of each of these new students is orange. Will the angle of the sector representing orange be doubled? Explain your answer.</div></div></div></div><span class="pm">(7 marks)</span>`,
+  steps:[{part:'a',title:'Group size',marks:'1M',body:R`$\dfrac6n=\dfrac3{20}\Rightarrow n=40$`,concepts:['probability'],hl:1},
+    {part:'a',title:'k',marks:'1M',body:R`$k=40-6-11-5-10$`,hl:1},
+    {part:'a',title:'Answer',marks:'1A',try:'k?',ans:8,body:R`$k=8$`,hl:1},
+    {part:'b',title:'(i) Sector angle',marks:'1M',body:R`$\dfrac5{40}(360^\circ)$`,concepts:['pie chart'],hl:2},
+    {part:'b',title:'(i) Answer',marks:'1A',try:'Angle (°)?',ans:45,body:R`$45^\circ$`,hl:2},
+    {part:'b',title:'(ii) Assume doubled',marks:'1M',body:R`With $m$ new students: $\dfrac{5+m}{40+m}=\dfrac{90}{360}\Rightarrow20+4m=40+m\Rightarrow3m=20$`,why:'1M for considering (5 + m)/(40 + m).',hl:3},
+    {part:'b',title:'(ii) Conclusion',marks:'1A',body:R`$m=\dfrac{20}3$ is not an integer, so the angle cannot be doubled.`,traps:['thinking adding 5 more orange students doubles the angle (the total grows too)'],hl:3}],
+  visual(host,{Plot,UI}){const c=UI.ctrls(host);let m=0,h=0;const p=Plot(host,{xmin:-1,xmax:17.5,ymin:-2,ymax:11,equal:true,grid:false});const sc=0.8;UI.slider(c,{label:'new orange fans',min:0,max:12,step:1,value:0,fmt:v=>v+' new → orange angle '+(360*(5+v)/(40+v)).toFixed(1)+'°',on:v=>{m=v;p.draw()}});p.scene=X=>{const d=[['Apple',6],['Banana',11],['Orange',5+m],['Papaya',8],['Pear',10]];d.forEach(([n,v],i)=>{const x=i*1.3+0.5,col=n==='Orange'?'#f59e0b':'#2563eb';const hh=Math.min(v,12)*sc;X.poly([[x-.4,0],[x+.4,0],[x+.4,hh],[x-.4,hh]],{color:col,fill:col+'55'});X.text([x,hh+.5],String(n==='Papaya'&&h<1?'k':v),{upright:true});X.text([x,-.8],n,{upright:true,size:11})});const cx=13.8,cy=4.6,r=3.2;const tot=40+m;let a0=90;d.forEach(([n,v])=>{const a1=a0-360*v/tot,pts=[[cx,cy]];for(let a=a0;a>=a1;a-=3)pts.push([cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)]);pts.push([cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)]);const col=n==='Orange'?'#f59e0b':'#93c5fd';X.poly(pts,{color:'#fff',fill:col});a0=a1})};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',14,'A2',9,{title:'Similar triangles in a circle, then its equation',topic:'Equations of Circles',qtype:['Short calculation'],concepts:['similar triangles','cyclic quadrilateral','angle in semicircle','equation of a circle'],
+  question:R`In Figure 3, $OABC$ is a circle. It is given that $AB$ produced and $OC$ produced meet at $D$.<div class="part"><b>(a)</b><div>Write down a pair of similar triangles in Figure 3. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>Suppose that $\angle AOD=90^\circ$. A rectangular coordinate system, with $O$ as the origin, is introduced so that the coordinates of $A$ and $D$ are $(6,0)$ and $(0,12)$ respectively. If the ratio of the area of $\triangle BCD$ to the area of $\triangle OAD$ is $16:45$, find<div class="part"><b>(i)</b><div>the coordinates of $C$,</div></div><div class="part"><b>(ii)</b><div>the equation of the circle $OABC$.</div></div><span class="pm">(7 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Similar triangles',marks:'2A',body:R`$\triangle BCD\sim\triangle OAD$`,why:'∠D common; ∠DCB = ∠OAB (ext. ∠ of cyclic quad.); ∠DBC = ∠AOD.',concepts:['similar triangles','cyclic quadrilateral'],hl:1},
+    {part:'b',title:'(i) Let C = (0, h)',marks:'1M',body:R`$CD=12-h$, $AD=\sqrt{6^2+12^2}=\sqrt{180}$`,hl:2},
+    {part:'b',title:'(i) Area ratio',marks:'1M',body:R`$\left(\dfrac{CD}{AD}\right)^2=\dfrac{16}{45}$`,why:'Areas of similar triangles go as the square of corresponding sides. CD corresponds to AD.',traps:['matching CD with OD (they are not corresponding sides)'],hl:2},
+    {part:'b',title:'(i) Equation',marks:'1M',body:R`$\dfrac{(12-h)^2}{180}=\dfrac{16}{45}\Rightarrow(12-h)^2=64\Rightarrow h^2-24h+80=0$`,hl:2},
+    {part:'b',title:'(i) C',marks:'1A',body:R`$h=4$ or $h=20$ (rejected, C is between O and D): $C=(0,4)$`,hl:2},
+    {part:'b',title:'(ii) AC is a diameter',marks:'1M',body:R`$\angle AOC=90^\circ$, so $AC$ is a diameter (converse of ∠ in semicircle).`,concepts:['angle in semicircle'],hl:3},
+    {part:'b',title:'(ii) Centre',marks:'1M',body:R`Centre = mid-point of $AC=(3,2)$; radius $=\sqrt{3^2+2^2}=\sqrt{13}$`,hl:3},
+    {part:'b',title:'(ii) Equation',marks:'1A',body:R`$(x-3)^2+(y-2)^2=13$, i.e. $x^2+y^2-6x-4y=0$`,concepts:['equation of a circle'],hl:3}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-8,xmax:14,ymin:-2,ymax:13.5,equal:true});p.scene=X=>{const O=[0,0],A=[6,0],B=[3.2,5.6],C=[0,4],D=[0,12];X.circle([3,2],Math.sqrt(13),{color:'#94a3b8'});X.seg(O,D);X.seg(O,A);X.seg(A,D);X.seg(C,B);X.seg(C,A,{color:h>=3?'#dc2626':'#64748b'});if(h>=1){X.poly([B,C,D],{color:'#2563eb',fill:'#2563eb33'});X.poly([O,A,D],{color:'#f59e0b',fill:'#f59e0b11'})}X.rightAngle(A,O,D);if(h>=3)X.pt([3,2],'(3, 2)',{color:'#dc2626'});[[O,'O'],[A,'A(6, 0)'],[B,'B'],[C,h>=2?'C(0, 4)':'C'],[D,'D(0, 12)']].forEach(([q,t])=>X.pt(q,t))};return {onStep(i,hl){h=hl||0;p.draw()}}}})
+);
+
+/* ===================== PRACTICE PAPER · PAPER 1 (Q15–19) ===================== */
+QUESTION_BANK.push(
+P1('PP',15,'B',4,{title:'Delete a score equal to the mean',topic:'Measures of Dispersion',qtype:['Short calculation','Explain / justify'],concepts:['standard score','standard deviation'],
+  question:R`The mean score of a class of students in a test is $48$ marks. The scores of Mary and John in the test are $36$ marks and $66$ marks respectively. The standard score of Mary in the test is $-2$.<div class="part"><b>(a)</b><div>Find the standard score of John in the test. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>A student, David, withdraws from the class and his test score is then deleted. It is given that his test score is $48$ marks. Will there be any change in the standard score of John due to the deletion of the test score of David? Explain your answer. <span class="pm">(2 marks)</span></div></div>`,
+  steps:[{part:'a',title:'SD from Mary',marks:'1M',body:R`$\dfrac{36-48}{s}=-2\Rightarrow s=6$`,concepts:['standard score']},
+    {part:'a',title:'John',marks:'1A',try:'Standard score of John?',ans:3,body:R`$\dfrac{66-48}6=3$`},
+    {part:'b',title:'Effect on the SD',marks:'1M',body:R`David's score equals the mean, so the mean is unchanged. The sum of squared deviations is unchanged but the number of students drops by 1, so the SD increases.`,concepts:['standard deviation'],traps:['thinking removing a mean value changes nothing at all']},
+    {part:'b',title:'Conclusion',marks:'1A',body:R`A larger SD makes John's standard score smaller: it will change (decrease).`}]}),
+P1('PP',16,'B',4,{title:'Class committee of four',topic:'Permutation & Combination',qtype:['Short calculation'],concepts:['combinations','probability','complementary events'],
+  question:R`There are $18$ boys and $12$ girls in a class. From the class, $4$ students are randomly selected to form the class committee.<div class="part"><b>(a)</b><div>Find the probability that the class committee consists of boys only. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>Find the probability that the class committee consists of at least $1$ boy and $1$ girl. <span class="pm">(2 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Boys only',marks:'1M',body:R`$\dfrac{C^{18}_4}{C^{30}_4}=\dfrac{3\,060}{27\,405}$`,concepts:['combinations']},
+    {part:'a',title:'Answer',marks:'1A',try:'Probability (3 s.f.)?',ans:0.112,tol:0.001,body:R`$\dfrac{68}{609}\approx0.112$`},
+    {part:'b',title:'Complement',marks:'1M',body:R`$1-\dfrac{68}{609}-\dfrac{C^{12}_4}{C^{30}_4}$`,why:'Remove "all boys" and "all girls".',concepts:['complementary events'],traps:['subtracting only the all-boys case']},
+    {part:'b',title:'Answer',marks:'1A',try:'Probability (3 s.f.)?',ans:0.870,tol:0.001,body:R`$1-\dfrac{68}{609}-\dfrac{11}{609}=\dfrac{530}{609}\approx0.870$`}]}),
+P1('PP',17,'B',7,{title:'Complex roots, then real roots',topic:'Complex Numbers',qtype:['Short calculation'],concepts:['complex numbers','sum and product of roots','discriminant'],
+  question:R`<div class="part"><b>(a)</b><div>Express $\dfrac1{1+2i}$ in the form of $a+bi$, where $a$ and $b$ are real numbers. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>The roots of the quadratic equation $x^2+px+q=0$ are $\dfrac{10}{1+2i}$ and $\dfrac{10}{1-2i}$. Find<div class="part"><b>(i)</b><div>$p$ and $q$,</div></div><div class="part"><b>(ii)</b><div>the range of values of $r$ such that the quadratic equation $x^2+px+q=r$ has real roots. <span class="pm">(5 marks)</span></div></div></div></div>`,
+  steps:[{part:'a',title:'Conjugate',marks:'1M',body:R`$\dfrac1{1+2i}\cdot\dfrac{1-2i}{1-2i}=\dfrac{1-2i}5$`,concepts:['complex numbers']},
+    {part:'a',title:'Answer',marks:'1A',body:R`$\dfrac15-\dfrac25i$`},
+    {part:'b',title:'(i) Sum of roots',marks:'1M',body:R`$\dfrac{10}{1+2i}=2-4i$, $\dfrac{10}{1-2i}=2+4i$. Sum $=4$`,concepts:['sum and product of roots'],hl:1},
+    {part:'b',title:'(i) Product',marks:'1A',body:R`Product $=(2-4i)(2+4i)=4+16=20$`,hl:1},
+    {part:'b',title:'(i) p and q',marks:'1A',body:R`$p=-4$, $q=20$`,traps:['p = 4 (p is minus the sum)'],hl:1},
+    {part:'b',title:'(ii) Δ ≥ 0',marks:'1M',body:R`$x^2-4x+(20-r)=0$: $(-4)^2-4(20-r)\ge0$`,concepts:['discriminant'],hl:2},
+    {part:'b',title:'(ii) Answer',marks:'1A',body:R`$r\ge16$`,why:'The minimum of x² − 4x + 20 is 16, so y = r must be at or above the vertex.',hl:2}],
+  visual(host,{Plot,UI}){const c=UI.ctrls(host);let r=12,h=0;const p=Plot(host,{xmin:-3,xmax:7,ymin:-2,ymax:36});UI.slider(c,{label:'r',min:0,max:32,step:1,value:12,fmt:v=>'r = '+v+(v>=16?'  (real roots)':'  (no real roots)'),on:v=>{r=v;p.draw()}});p.scene=X=>{X.fn(x=>x*x-4*x+20,{color:'#2563eb',w:2.5});X.pt([2,16],'vertex (2, 16)');if(h>=2)X.line(0,1,-r,{color:r>=16?'#16a34a':'#dc2626',w:2})};return {onStep(i,hl){h=hl||0;p.draw()}}}}),
+P1('PP',18,'B',8,{title:'Tetrahedron: angle between two faces',topic:'3D Trigonometry',qtype:['Short calculation','Explain / justify'],concepts:['cosine formula','sine formula','angle between two planes'],
+  question:R`Figure 4 shows a geometric model $ABCD$ in the form of tetrahedron. It is found that $\angle ACB=60^\circ$, $AC=AD=20\text{ cm}$, $BC=BD=12\text{ cm}$ and $CD=14\text{ cm}$.<div class="part"><b>(a)</b><div>Find the length of $AB$. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>Find the angle between the plane $ABC$ and the plane $ABD$. <span class="pm">(4 marks)</span></div></div><div class="part"><b>(c)</b><div>Let $P$ be a movable point on the slant edge $AB$. Describe how $\angle CPD$ varies as $P$ moves from $A$ to $B$. Explain your answer. <span class="pm">(2 marks)</span></div></div>`,
+  steps:[{part:'a',title:'Cosine formula',marks:'1M',body:R`$AB^2=20^2+12^2-2(20)(12)\cos60^\circ=304$`,concepts:['cosine formula'],hl:1},
+    {part:'a',title:'AB',marks:'1A',try:'AB (cm, 3 s.f.)?',ans:17.4,tol:0.05,body:R`$AB=4\sqrt{19}\approx17.4\text{ cm}$`,hl:1},
+    {part:'b',title:'∠BAC',marks:'1M',body:R`$\dfrac{\sin\angle BAC}{12}=\dfrac{\sin60^\circ}{4\sqrt{19}}\Rightarrow\angle BAC\approx36.587^\circ$`,concepts:['sine formula'],hl:2},
+    {part:'b',title:'Height CQ',marks:'1M',body:R`$Q$ = foot of perpendicular from $C$ to $AB$: $CQ=20\sin\angle BAC\approx11.921\text{ cm}$`,hl:2},
+    {part:'b',title:'Identify the angle',marks:'1M',body:R`$\triangle ABC\cong\triangle ABD$ (SSS), so $DQ\perp AB$ too and the required angle is $\angle CQD$.`,concepts:['angle between two planes'],hl:2},
+    {part:'b',title:'Angle',marks:'1A',try:'Angle (°, 3 s.f.)?',ans:71.9,tol:0.1,body:R`$\sin\dfrac{\angle CQD}2=\dfrac{7}{11.921}\Rightarrow\angle CQD\approx71.9^\circ$`,traps:['using ∠ACD or ∠CBD'],hl:2},
+    {part:'c',title:'Compare with CQ',marks:'1M',body:R`$\sin\dfrac{\angle CPD}2=\dfrac{7}{CP}$ and $CP\ge CQ$ (shortest distance), so $\angle CPD\le\angle CQD$.`,hl:3},
+    {part:'c',title:'Conclusion',marks:'1A',body:R`$\angle CPD$ increases as $P$ moves from $A$ to $Q$, then decreases as $P$ moves from $Q$ to $B$.`,traps:['saying it always increases'],hl:3}],
+  visual(host,{Three3D,UI}){const c=UI.ctrls(host);let A3=null,h=0,t=0.92;UI.slider(c,{label:'P on AB',min:0,max:1,step:0.01,value:0.92,fmt:v=>{const P=[-16.059+17.436*v,0,9.651];const cp=Math.sqrt(P[0]*P[0]+49+(P[2])**2);return 'AP/AB = '+v.toFixed(2)+',  ∠CPD ≈ '+(2*Math.asin(7/cp)*180/Math.PI).toFixed(1)+'°'},on:v=>{t=v;if(A3)build(A3)}});
+    const build=a=>{const T=a.T,s=0.12,V=q=>new T.Vector3((q[0]+7)*s,q[2]*s,-q[1]*s);const A=[-16.059,0,9.651],B=[1.377,0,9.651],C=[0,-7,0],D=[0,7,0],Q=[0,0,9.651],P=[A[0]+17.436*t,0,9.651];
+    if(a.grp)a.scene.remove(a.grp);const g=new T.Group();a.grp=g;a.scene.add(g);const face=(pts,col,o)=>{const ge=new T.BufferGeometry().setFromPoints(pts.map(V));ge.computeVertexNormals();g.add(new T.Mesh(ge,new T.MeshStandardMaterial({color:col,side:T.DoubleSide,transparent:true,opacity:o})))};
+    face([A,B,C],0x3b82f6,h===1?.45:.22);face([A,B,D],0xf59e0b,.22);face([A,C,D],0xe2e8f0,.2);if(h===2)face([C,Q,D],0xdc2626,.45);if(h>=3)face([C,P,D],0x16a34a,.45);
+    const L=(pts,col)=>g.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts.map(V)),new T.LineBasicMaterial({color:col})));L([A,B,A,C,A,D,B,C,B,D,C,D],0x1e293b);if(h===2)L([C,Q,Q,D],0xdc2626);if(h>=3)L([C,P,P,D],0x16a34a);
+    const lab=[[A,'A'],[B,'B'],[C,'C'],[D,'D']];if(h===2)lab.push([Q,'Q']);if(h>=3)lab.push([P,'P']);lab.forEach(([X,tt])=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const c2=cv.getContext('2d');c2.font='italic bold 44px serif';c2.fillStyle='#0f172a';c2.textAlign='center';c2.textBaseline='middle';c2.fillText(tt,32,34);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false}));sp.scale.set(.35,.35,.35);sp.position.copy(V(X)).add(new T.Vector3(0,.22,0));g.add(sp)})};
+    Three3D(host,a=>{A3=a;build(a);a.orbit.target.set(0.5,0.6,0);a.orbit.th=0.45;a.orbit.ph=1.2;a.orbit.r=5.2},null);return{onStep(i,hl){h=hl||0;if(A3)build(A3)}}}}),
+P1('PP',19,'B',12,{title:'Shrinking investment vs shrinking revenue',topic:'Arithmetic & Geometric Sequences',qtype:['Short calculation','Explain / justify','Word problem'],concepts:['geometric sequence','sum to infinity','logarithms','quadratic in disguise'],
+  question:R`The amount of investment of a commercial firm in the 1st year is $\$4\,000\,000$. The amount of investment in each successive year is $r\%$ less than the previous year. The amount of investment in the 4th year is $\$1\,048\,576$.<div class="part"><b>(a)</b><div>Find $r$. <span class="pm">(2 marks)</span></div></div><div class="part"><b>(b)</b><div>The revenue made by the firm in the 1st year is $\$2\,000\,000$. The revenue made in each successive year is $20\%$ less than the previous year.<div class="part"><b>(i)</b><div>Find the least number of years needed for the total revenue made by the firm to exceed $\$9\,000\,000$.</div></div><div class="part"><b>(ii)</b><div>Will the total revenue made by the firm exceed $\$10\,000\,000$? Explain your answer.</div></div><div class="part"><b>(iii)</b><div>The manager of the firm claims that the total revenue made by the firm will exceed the total amount of investment. Do you agree? Explain your answer. <span class="pm">(10 marks)</span></div></div></div></div>`,
+  steps:[{part:'a',title:'4th term',marks:'1M',body:R`$4\,000\,000(1-r\%)^3=1\,048\,576\Rightarrow(1-r\%)^3=0.262\,144$`,concepts:['geometric sequence'],hl:1},
+    {part:'a',title:'r',marks:'1A',try:'r?',ans:36,body:R`$1-r\%=0.64\Rightarrow r=36$`,traps:['using a power of 4 (the 4th term has 3 ratios)'],hl:1},
+    {part:'b',title:'(i) Set up',marks:'1M',body:R`$2\,000\,000+2\,000\,000(0.8)+\cdots+2\,000\,000(0.8)^{n-1}>9\,000\,000$`,hl:2},
+    {part:'b',title:'(i) GP sum',marks:'1M',body:R`$\dfrac{2\,000\,000(1-0.8^n)}{1-0.8}>9\,000\,000\Rightarrow0.8^n<0.1$`,hl:2},
+    {part:'b',title:'(i) Logs',marks:'1M',body:R`$n\log0.8<\log0.1\Rightarrow n>\dfrac{\log0.1}{\log0.8}\approx10.32$`,why:'Dividing by log 0.8 < 0 flips the sign.',concepts:['logarithms'],traps:['forgetting to flip the inequality'],hl:2},
+    {part:'b',title:'(i) Answer',marks:'1A',try:'Least number of years?',ans:11,body:R`$11$ years`,hl:2},
+    {part:'b',title:'(ii) Sum to infinity',marks:'1M',body:R`Total revenue $<\dfrac{2\,000\,000}{1-0.8}$`,concepts:['sum to infinity'],hl:3},
+    {part:'b',title:'(ii) Conclusion',marks:'1A',body:R`$=\$10\,000\,000$, and every finite total is below it: it will not exceed $\$10\,000\,000$.`,hl:3},
+    {part:'b',title:'(iii) Difference after m years',marks:'1M',body:R`$\dfrac{2\,000\,000(1-0.8^m)}{0.2}-\dfrac{4\,000\,000(1-0.64^m)}{0.36}=10\,000\,000\left[(1-0.8^m)-\dfrac{10}9(1-0.8^{2m})\right]$`,why:'0.64 = 0.8², which turns it into a quadratic in 0.8^m.',hl:4},
+    {part:'b',title:'(iii) Factorize',marks:'1M',body:R`$=\dfrac{10\,000\,000}9\left(10(0.8^m)^2-9(0.8^m)-1\right)=\dfrac{10\,000\,000}9(10(0.8)^m+1)(0.8^m-1)$`,concepts:['quadratic in disguise'],hl:4},
+    {part:'b',title:'(iii) Sign',marks:'1M',body:R`$0<0.8^m<1$, so $10(0.8)^m+1>0$ and $0.8^m-1<0$: the difference is negative for every $m$.`,hl:4},
+    {part:'b',title:'(iii) Conclusion',marks:'1A',body:R`Total revenue is always less than total investment. The claim is disagreed.`,traps:['comparing only the sums to infinity (10 M vs 11.1 M) without checking every year'],hl:4}],
+  visual(host,{Plot}){let h=0;const p=Plot(host,{xmin:-0.5,xmax:21,ymin:-0.8,ymax:12.5});p.scene=X=>{const R=n=>10*(1-Math.pow(0.8,n)),I=n=>4*(1-Math.pow(0.64,n))/0.36;for(let n=1;n<=20;n++){const r=R(n),iv=I(n);if(h===0||h>=4)X.poly([[n-.38,0],[n,0],[n,iv],[n-.38,iv]],{color:'#f59e0b',fill:'#f59e0b55'});X.poly([[n,0],[n+.38,0],[n+.38,r],[n,r]],{color:h===2&&r>9?'#16a34a':'#2563eb',fill:(h===2&&r>9?'#16a34a':'#2563eb')+'55'})}if(h===2){X.seg([0,9],[21,9],{color:'#16a34a',dash:[5,4]});X.text([2,9.4],'9 M',{color:'#16a34a'})}if(h>=3){X.seg([0,10],[21,10],{color:'#dc2626',dash:[5,4]});X.text([2,10.4],'10 M limit',{color:'#dc2626'})}if(h===0||h>=4){X.seg([0,100/9],[21,100/9],{color:'#f59e0b',dash:[5,4]});X.text([12,11.6],'investment → 11.1 M',{color:'#b45309'})}X.text([10.5,-0.5],'year (blue = total revenue, orange = total investment, $M)',{upright:true,size:11})};return {onStep(i,hl){h=hl||0;p.draw()}}}})
+);
+
 /* ===================================================================
    HOW TO ADD QUESTIONS (next batches)
    Paste new blocks like this just above this note:
@@ -6385,7 +6549,8 @@ window.DSE={Plot,UI,Three3D,typeset,fnum};
 /* ===================================================================
    STATE / ROUTING
    =================================================================== */
-const QB=QUESTION_BANK.slice().sort((a,b)=>(b.year-a.year)||(a.paper-b.paper)||(a.no-b.no));
+const YK=y=>y==='PP'?2011:y==='SP'?2010:+y,YL=y=>y==='PP'?'Practice Paper':y==='SP'?'Sample Paper':String(y);
+const QB=QUESTION_BANK.slice().sort((a,b)=>(YK(b.year)-YK(a.year))||(a.paper-b.paper)||(a.no-b.no));
 const byId=Object.fromEntries(QB.map(q=>[q.id,q]));
 const S={view:'practice',id:null,step:0,all:false,revealed:{},filters:{year:'',paper:'',topic:'',section:'',status:'',q:''}};
 const SECTION_NAME={A1:'Section A(1)',A2:'Section A(2)',B:'Section B',MC:'Paper 2 (MC)'};
@@ -6395,7 +6560,7 @@ const RATING={confident:{t:'Confident',e:'😎',s:100},review:{t:'Need Review',e
 function opts(sel,list,label){sel.innerHTML=`<option value="">${label}</option>`+list.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}
 function uniq(a){return [...new Set(a)]}
 function initFilters(){
-  opts($('#fYear'),uniq(QB.map(q=>q.year)).sort((a,b)=>b-a).map(y=>[y,y]),'All years');
+  opts($('#fYear'),uniq(QB.map(q=>q.year)).sort((a,b)=>YK(b)-YK(a)).map(y=>[y,YL(y)]),'All years');
   opts($('#fPaper'),uniq(QB.map(q=>q.paper)).sort().map(p=>[p,'Paper '+p]),'Both papers');
   opts($('#fTopic'),uniq(QB.map(q=>q.topic)).sort().map(t=>[t,t]),'All HKDSE topics');
   opts($('#fSection'),uniq(QB.map(q=>q.section)).map(s=>[s,SECTION_NAME[s]||s]),'All sections');
@@ -6410,7 +6575,7 @@ function filtered(){const f=S.filters;return QB.filter(q=>{const r=Store.q(q.id)
   if(f.q){const hay=(q.title+' '+q.topic+' '+(q.concepts||[]).join(' ')+' '+plain(q.question)).toLowerCase();if(!hay.includes(f.q))return false}
   return true})}
 function renderList(){const ul=$('#qlist');const list=filtered();let html='',grp='';
-  list.forEach(q=>{const g=`${q.year} · Paper ${q.paper}`;if(g!==grp){grp=g;html+=`<li class="group-h">${g}</li>`}
+  list.forEach(q=>{const g=`${YL(q.year)} · Paper ${q.paper}`;if(g!==grp){grp=g;html+=`<li class="group-h">${g}</li>`}
     const r=Store.q(q.id);html+=`<li><button class="qitem" data-id="${q.id}" aria-current="${q.id===S.id}"><span class="qnum">${q.paper===2?'MC':'Q'}${q.no}</span><span class="qmeta"><b>${esc(q.title)}</b><span>${esc(q.topic)} · ${q.marks} mark${q.marks>1?'s':''}</span></span><span class="dot ${r.rating||''}" title="${r.rating?RATING[r.rating].t:'Not rated'}"></span></button></li>`});
   ul.innerHTML=html||'<li class="empty">No questions match these filters.</li>';
 }
@@ -6498,7 +6663,7 @@ function openQ(id){
   const isMC=!!q.options;const qlabel=isMC?`MC ${q.no}`:`Q${q.no}`;
   m.innerHTML=`
   <div class="card qcard">
-    <div class="chips"><span class="chip pri">${q.year} DSE</span><span class="chip">Paper ${q.paper}</span><span class="chip">${SECTION_NAME[q.section]||q.section}</span><span class="chip">${qlabel}</span><span class="chip">${q.marks} mark${q.marks>1?'s':''}</span><span class="chip pri">📚 ${esc(q.topic)}</span>${q.selfKey?`<span class="chip" title="No official key was uploaded: this answer was solved by hand, then matched against two published answer keys (dse.best and study-together.com)">🔑 Solved by hand ✓ matches published keys</span>`:''}${q.pct!=null?`<span class="chip" title="Percentage of candidates who chose the correct answer">👥 ${q.pct}% of candidates correct</span>`:''}</div>
+    <div class="chips"><span class="chip pri">${typeof q.year==='number'?q.year+' DSE':YL(q.year)}</span><span class="chip">Paper ${q.paper}</span><span class="chip">${SECTION_NAME[q.section]||q.section}</span><span class="chip">${qlabel}</span><span class="chip">${q.marks} mark${q.marks>1?'s':''}</span><span class="chip pri">📚 ${esc(q.topic)}</span>${q.selfKey?`<span class="chip" title="No official key was uploaded: this answer was solved by hand, then matched against two published answer keys (dse.best and study-together.com)">🔑 Solved by hand ✓ matches published keys</span>`:''}${q.pct!=null?`<span class="chip" title="Percentage of candidates who chose the correct answer">👥 ${q.pct}% of candidates correct</span>`:''}</div>
     <h2>${qlabel}. ${esc(q.title)}</h2>
     <div class="qtext" id="qtext">${fmt(q.question)}</div>
     ${isMC?`<div class="mcopts" id="mcopts">${q.options.map((o,i)=>{const L='ABCD'[i];return `<button class="mcopt" data-o="${L}"><b>${L}</b><span>${fmt(o)}</span></button>`}).join('')}</div><div class="mcfb" id="mcfb"></div>`:''}

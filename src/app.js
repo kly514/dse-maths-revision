@@ -186,7 +186,8 @@ window.DSE={Plot,UI,Three3D,typeset,fnum};
 /* ===================================================================
    STATE / ROUTING
    =================================================================== */
-const QB=QUESTION_BANK.slice().sort((a,b)=>(b.year-a.year)||(a.paper-b.paper)||(a.no-b.no));
+const YK=y=>y==='PP'?2011:y==='SP'?2010:+y,YL=y=>y==='PP'?'Practice Paper':y==='SP'?'Sample Paper':String(y);
+const QB=QUESTION_BANK.slice().sort((a,b)=>(YK(b.year)-YK(a.year))||(a.paper-b.paper)||(a.no-b.no));
 const byId=Object.fromEntries(QB.map(q=>[q.id,q]));
 const S={view:'practice',id:null,step:0,all:false,revealed:{},filters:{year:'',paper:'',topic:'',section:'',status:'',q:''}};
 const SECTION_NAME={A1:'Section A(1)',A2:'Section A(2)',B:'Section B',MC:'Paper 2 (MC)'};
@@ -196,7 +197,7 @@ const RATING={confident:{t:'Confident',e:'😎',s:100},review:{t:'Need Review',e
 function opts(sel,list,label){sel.innerHTML=`<option value="">${label}</option>`+list.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}
 function uniq(a){return [...new Set(a)]}
 function initFilters(){
-  opts($('#fYear'),uniq(QB.map(q=>q.year)).sort((a,b)=>b-a).map(y=>[y,y]),'All years');
+  opts($('#fYear'),uniq(QB.map(q=>q.year)).sort((a,b)=>YK(b)-YK(a)).map(y=>[y,YL(y)]),'All years');
   opts($('#fPaper'),uniq(QB.map(q=>q.paper)).sort().map(p=>[p,'Paper '+p]),'Both papers');
   opts($('#fTopic'),uniq(QB.map(q=>q.topic)).sort().map(t=>[t,t]),'All HKDSE topics');
   opts($('#fSection'),uniq(QB.map(q=>q.section)).map(s=>[s,SECTION_NAME[s]||s]),'All sections');
@@ -211,7 +212,7 @@ function filtered(){const f=S.filters;return QB.filter(q=>{const r=Store.q(q.id)
   if(f.q){const hay=(q.title+' '+q.topic+' '+(q.concepts||[]).join(' ')+' '+plain(q.question)).toLowerCase();if(!hay.includes(f.q))return false}
   return true})}
 function renderList(){const ul=$('#qlist');const list=filtered();let html='',grp='';
-  list.forEach(q=>{const g=`${q.year} · Paper ${q.paper}`;if(g!==grp){grp=g;html+=`<li class="group-h">${g}</li>`}
+  list.forEach(q=>{const g=`${YL(q.year)} · Paper ${q.paper}`;if(g!==grp){grp=g;html+=`<li class="group-h">${g}</li>`}
     const r=Store.q(q.id);html+=`<li><button class="qitem" data-id="${q.id}" aria-current="${q.id===S.id}"><span class="qnum">${q.paper===2?'MC':'Q'}${q.no}</span><span class="qmeta"><b>${esc(q.title)}</b><span>${esc(q.topic)} · ${q.marks} mark${q.marks>1?'s':''}</span></span><span class="dot ${r.rating||''}" title="${r.rating?RATING[r.rating].t:'Not rated'}"></span></button></li>`});
   ul.innerHTML=html||'<li class="empty">No questions match these filters.</li>';
 }
@@ -299,7 +300,7 @@ function openQ(id){
   const isMC=!!q.options;const qlabel=isMC?`MC ${q.no}`:`Q${q.no}`;
   m.innerHTML=`
   <div class="card qcard">
-    <div class="chips"><span class="chip pri">${q.year} DSE</span><span class="chip">Paper ${q.paper}</span><span class="chip">${SECTION_NAME[q.section]||q.section}</span><span class="chip">${qlabel}</span><span class="chip">${q.marks} mark${q.marks>1?'s':''}</span><span class="chip pri">📚 ${esc(q.topic)}</span>${q.selfKey?`<span class="chip" title="No official key was uploaded: this answer was solved by hand, then matched against two published answer keys (dse.best and study-together.com)">🔑 Solved by hand ✓ matches published keys</span>`:''}${q.pct!=null?`<span class="chip" title="Percentage of candidates who chose the correct answer">👥 ${q.pct}% of candidates correct</span>`:''}</div>
+    <div class="chips"><span class="chip pri">${typeof q.year==='number'?q.year+' DSE':YL(q.year)}</span><span class="chip">Paper ${q.paper}</span><span class="chip">${SECTION_NAME[q.section]||q.section}</span><span class="chip">${qlabel}</span><span class="chip">${q.marks} mark${q.marks>1?'s':''}</span><span class="chip pri">📚 ${esc(q.topic)}</span>${q.selfKey?`<span class="chip" title="No official key was uploaded: this answer was solved by hand, then matched against two published answer keys (dse.best and study-together.com)">🔑 Solved by hand ✓ matches published keys</span>`:''}${q.pct!=null?`<span class="chip" title="Percentage of candidates who chose the correct answer">👥 ${q.pct}% of candidates correct</span>`:''}</div>
     <h2>${qlabel}. ${esc(q.title)}</h2>
     <div class="qtext" id="qtext">${fmt(q.question)}</div>
     ${isMC?`<div class="mcopts" id="mcopts">${q.options.map((o,i)=>{const L='ABCD'[i];return `<button class="mcopt" data-o="${L}"><b>${L}</b><span>${fmt(o)}</span></button>`}).join('')}</div><div class="mcfb" id="mcfb"></div>`:''}

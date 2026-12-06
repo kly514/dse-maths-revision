@@ -22,6 +22,7 @@ Open `index.html` in a browser: no install, no backend. Progress is saved in you
 - 2014: Paper 1 (Q1–19), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
 - 2013: Paper 1 (Q1–19), Paper 2 MC (Q1–45, official HKEAA key with % correct, also solved by hand)
 - 2012: Paper 1 (Q1–19), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
+- Practice Paper: Paper 1 (Q1–19)
 
 ## Building
 Question data lives in `src/data_*.js`. Run `cd src && python3 build.py` to rebuild `index.html`.
