@@ -52,7 +52,7 @@ MC19(12,{title:'Mixing tea',topic:'Rate, Ratio & Variations',concepts:['ratio','
   steps:[{title:'Cost equation',body:R`$140x+315y=210(x+y)\Rightarrow105y=70x$`,concepts:['weighted average']},
     {title:'Ratio',body:R`$x:y=105:70=3:2$. Answer <b>B</b>`,concepts:['ratio']}]}),
 MC19(13,{title:'Joint variation change',topic:'Rate, Ratio & Variations',concepts:['joint variation','percentage change'],pct:69,answer:'A',
-  question:R`It is given that $z$ varies directly as the square of $x$ and inversely as the square root of $y$. If $x$ is decreased by $40\%$ and $y$ is increased by $44\%$, then $z$`,options:['is decreased by $70\%$','is increased by $70\%$','is decreased by $76\%$','is increased by $76\%$'],
+  question:R`It is given that $z$ varies directly as the square of $x$ and inversely as the square root of $y$. If $x$ is decreased by $40\%$ and $y$ is increased by $44\%$, then $z$`,options:[R`is decreased by $70\%$`,R`is increased by $70\%$`,R`is decreased by $76\%$`,R`is increased by $76\%$`],
   steps:[{title:'Variation',body:R`$z=\dfrac{kx^2}{\sqrt y}$`,concepts:['joint variation']},
     {title:'Factor',body:R`$\dfrac{0.6^2}{\sqrt{1.44}}=\dfrac{0.36}{1.2}=0.3$: decreased by $70\%$. Answer <b>A</b>`,concepts:['percentage change']}]}),
 MC19(14,{title:'Dots: add 4 each time',topic:'Arithmetic & Geometric Sequences',concepts:['arithmetic sequence'],pct:91,answer:'C',

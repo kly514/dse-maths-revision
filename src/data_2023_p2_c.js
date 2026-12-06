@@ -29,7 +29,7 @@ MC23(37,{title:'Linear programming: range of β',topic:'Linear Programming',conc
   visual(host,{Plot,UI}){let b=4;const p=Plot(host,{xmin:-5,xmax:3,ymin:-3,ymax:8,equal:true});p.scene=P=>{P.poly([[0,4],[-3,6],[-3,-1]],{fill:'#3b82f6',op:.25,color:'#2563eb'});P.line(b,6,-24,{color:'#dc2626',dash:true});P.pt([0,4],'(0, 4)');P.pt([-3,6],'(−3, 6)');P.pt([-3,-1],'(−3, −1)')};
     const c=UI.ctrls(host);UI.slider(c,{label:'β',min:-14,max:10,step:1,value:4,on:v=>{b=+v;p.draw()}});UI.hint(c,'Red line: βx + 6y = 24. For β ≥ 4 the whole region stays on its lower side.');return {onStep(){p.draw()}}}}),
 MC23(38,{title:'Tangents and the alternate segment',topic:'Basic Properties of Circles',concepts:['tangents from external point','angle in alternate segment'],answer:'C',
-  question:R`$P$, $Q$, $R$ lie on a circle. $ST$, $TU$ and $SU$ are tangents at $P$, $Q$ and $R$. $RQ$ produced and $ST$ produced meet at $V$. If $\angle PSR=34^\circ$ and $\angle QPT=46^\circ$, then $\angle PVQ=$`,options:['$17^\circ$','$22^\circ$','$27^\circ$','$28^\circ$'],
+  question:R`$P$, $Q$, $R$ lie on a circle. $ST$, $TU$ and $SU$ are tangents at $P$, $Q$ and $R$. $RQ$ produced and $ST$ produced meet at $V$. If $\angle PSR=34^\circ$ and $\angle QPT=46^\circ$, then $\angle PVQ=$`,options:[R`$17^\circ$`,R`$22^\circ$`,R`$27^\circ$`,R`$28^\circ$`],
   steps:[{title:'Isosceles from equal tangents',body:R`$SP=SR$, so $\angle SPR=\frac{180^\circ-34^\circ}2=73^\circ$ and $\angle RPV=107^\circ$.`,concepts:['tangents from external point']},
     {title:'Alternate segment',body:R`$\angle PRQ=\angle QPT=46^\circ$.`,concepts:['angle in alternate segment']},
     {title:'ΔPRV',body:R`$\angle PVQ=180^\circ-107^\circ-46^\circ=27^\circ$. Answer <b>C</b>`}]}),
@@ -48,7 +48,7 @@ MC23(41,{title:'In-centre on the x-axis',topic:'Centres of a Triangle',concepts:
     {title:'Meet L₂',body:R`$y=-\frac34\left(x+\frac k3\right)$ with $4x+3y=k$: $\frac74x=\frac74k\Rightarrow x=k$. Answer <b>C</b>`}],
   visual(host,{Plot}){const k=3;const p=Plot(host,{xmin:-3,xmax:5,ymin:-3.8,ymax:3,equal:true});p.scene=P=>{P.line(3,-4,k,{color:'#2563eb'});P.line(4,3,-k,{color:'#dc2626'});P.seg([-1,0],[3,-3],{color:'#16a34a',dash:true});P.poly([[-1,0],[k/25,7*k/25],[3,-3]],{fill:'#f59e0b',op:.2});P.pt([-1,0],'P');P.pt([k/25,7*k/25],'Q');P.pt([3,-3],'R (x = k)')};return {onStep(){p.draw()}}}}),
 MC23(42,{title:'Chairperson plus 4 members',topic:'Permutation & Combination',concepts:['combinations'],answer:'B',
-  question:R`There are $15$ teachers. If $5$ are selected to form a committee of $1$ chairperson and $4$ members, how many different committees can be formed?`,options:['$3\,003$','$15\,015$','$20\,475$','$360\,360$'],
+  question:R`There are $15$ teachers. If $5$ are selected to form a committee of $1$ chairperson and $4$ members, how many different committees can be formed?`,options:[R`$3\,003$`,R`$15\,015$`,R`$20\,475$`,R`$360\,360$`],
   steps:[{title:'Choose roles in turn',body:R`$15\times C^{14}_4=15\times1001=15\,015$. Answer <b>B</b>`,concepts:['combinations'],why:R`Check: $C^{15}_5\times5=3003\times5=15\,015$ ✓.`}]}),
 MC23(43,{title:'At least 2 hits in 4 throws',topic:'More about Probability',concepts:['binomial-type probability','complementary event'],answer:'C',
   question:R`The probability that a boy hits the target is $0.6$. If he throws the dart $4$ times, find the probability that he hits the target at least $2$ times.`,options:['$0.5248$','$0.7056$','$0.8208$','$0.8464$'],

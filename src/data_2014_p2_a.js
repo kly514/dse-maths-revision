@@ -25,7 +25,7 @@ MC14(7,{title:'Double inequality',topic:'Linear Inequalities',concepts:['compoun
   question:R`The solution of $-3x<6<2x$ is`,options:['$x>-2$.','$x>0$.','$x>3$.','$-2<x<3$.'],
   steps:[{title:'Split',body:R`$-3x<6\Rightarrow x>-2$; $6<2x\Rightarrow x>3$`},{title:'Both',body:R`$x>3$. Answer <b>C</b>`,concepts:['compound inequalities ("and")'],traps:['forgetting to flip the sign when dividing by −3']}]}),
 MC14(8,{title:'Bowls and cups',topic:'Simultaneous Equations',concepts:['simultaneous equations'],answer:'A',
-  question:R`The price of $2$ bowls and $3$ cups is $\$506$. If the price of $5$ bowls and the price of $4$ cups are the same, then the price of a bowl is`,options:['$\\$88$.','$\\$92$.','$\\$110$.','$\\$115$.'],
+  question:R`The price of $2$ bowls and $3$ cups is $\$506$. If the price of $5$ bowls and the price of $4$ cups are the same, then the price of a bowl is`,options:[R`$\$88$.`,R`$\$92$.`,R`$\$110$.`,R`$\$115$.`],
   steps:[{title:'Equations',body:R`$2b+3c=506$, $5b=4c\Rightarrow c=\tfrac54b$`,concepts:['simultaneous equations']},{title:'Solve',body:R`$2b+\tfrac{15}4b=506\Rightarrow\tfrac{23}4b=506\Rightarrow b=88$. Answer <b>A</b>`,traps:['answering the price of a cup (C)']}]}),
 MC14(9,{title:'20% fewer males',topic:'Percentages',concepts:['percentage comparison'],answer:'A',
   question:R`There are $792$ workers in a factory. If the number of male workers is $20\%$ less than that of female workers, then the number of male workers is`,options:['$352$.','$360$.','$432$.','$440$.'],

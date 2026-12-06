@@ -39,7 +39,7 @@ MC(21,{title:'Right triangle in a rectangle',topic:'Pythagoras & Similar Triangl
     {title:'Distance to CD',body:R`The distance from $E$ to $CD$ equals that $9$ cm segment. Answer <b>B</b>`}],
   mistakes:[{t:R`Giving the height of $E$ above $AD$ ($12$ cm, option C).`,tags:['setup']}]}),
 MC(22,{title:'Parallel chords & bisector in a circle',topic:'Basic Properties of Circles',concepts:['angles in the same segment','arcs proportional to angles','parallel chords'],pct:41,answer:'D',
-  question:R`In the figure, $RSTUV$ is a circle (points in order $R,S,T,U,V$). It is given that $RT/\!/VU$ and $RT$ is the angle bisector of $\angle SRU$. If $\angle RTS=\angle URV=33^\circ$, then $\angle RUT=$`,options:['$36^\circ$','$49^\circ$','$65^\circ$','$71^\circ$'],
+  question:R`In the figure, $RSTUV$ is a circle (points in order $R,S,T,U,V$). It is given that $RT/\!/VU$ and $RT$ is the angle bisector of $\angle SRU$. If $\angle RTS=\angle URV=33^\circ$, then $\angle RUT=$`,options:[R`$36^\circ$`,R`$49^\circ$`,R`$65^\circ$`,R`$71^\circ$`],
   steps:[{title:'Convert angles to arcs',body:R`Inscribed angle $=\frac12$ arc. $\angle RTS=33^\circ\Rightarrow\overset{\frown}{RS}=66^\circ$; $\angle URV=33^\circ\Rightarrow\overset{\frown}{UV}=66^\circ$.`,concepts:['arcs proportional to angles']},
     {title:'Bisector and parallel chords',body:R`$RT$ bisects $\angle SRU$ ⇒ $\overset{\frown}{ST}=\overset{\frown}{TU}=x$. Parallel chords $RT/\!/VU$ cut off equal arcs ⇒ $\overset{\frown}{VR}=\overset{\frown}{TU}=x$.`,concepts:['parallel chords']},
     {title:'Solve',try:R`$66+x+x+66+x=360$. Find $x$.`,ans:76,body:R`$3x=228\Rightarrow x=76^\circ$.`},

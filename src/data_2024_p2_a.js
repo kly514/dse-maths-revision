@@ -58,7 +58,7 @@ MC24(12,{title:'Average speed',topic:'Rate, Ratio & Variations',concepts:['avera
     {title:'Divide by total time',body:R`$\dfrac{36}{0.75}=48$ km/h. Answer <b>A</b>`,traps:['formula']}],
   mistakes:[{t:R`Averaging the speeds: $\frac{60+40}2=50$.`,tags:['formula']}]}),
 MC24(13,{title:'Joint variation % change',topic:'Rate, Ratio & Variations',concepts:['joint variation'],answer:'C',
-  question:R`It is given that $z$ varies directly as the square of $x$ and inversely as $y$. If $x$ is increased by $20\%$ and $y$ is decreased by $20\%$, then $z$`,options:['is increased by $20\%$.','is decreased by $20\%$.','is increased by $80\%$.','is decreased by $80\%$.'],
+  question:R`It is given that $z$ varies directly as the square of $x$ and inversely as $y$. If $x$ is increased by $20\%$ and $y$ is decreased by $20\%$, then $z$`,options:[R`is increased by $20\%$.`,R`is decreased by $20\%$.`,R`is increased by $80\%$.`,R`is decreased by $80\%$.`],
   steps:[{title:'Scale factors',body:R`$z=\dfrac{kx^2}{y}$, so new $z$ = $\dfrac{1.2^2}{0.8}z=1.8z$.`,concepts:['joint variation']},
     {title:'Percentage change',body:R`Increased by $80\%$. Answer <b>C</b>`}]}),
 MC24(14,{title:'Features of a quadratic graph',topic:'Functions & Graphs (Quadratic)',concepts:['vertex form'],answer:'A',
@@ -67,7 +67,7 @@ MC24(14,{title:'Features of a quadratic graph',topic:'Functions & Graphs (Quadra
     {title:'Check options',body:R`Opens upwards ✓. Min $-7<0$, so it cuts the $x$-axis. $y$-int $=65$. At $x=-6$, $y=281$. Answer <b>A</b>`}],
   visual(host,{Plot}){const p=Plot(host,{xmin:-2,xmax:12,ymin:-10,ymax:70});p.scene=P=>{P.fn(x=>2*(6-x)**2-7,{color:'#2563eb',w:2.5});P.pt([6,-7],'(6, −7)');P.pt([0,65],'(0, 65)',{lx:40})};return {onStep(){p.draw()}}}}),
 MC24(15,{title:'Sector from arc and area',topic:'Mensuration',concepts:['arc length','sector area'],answer:'D',
-  question:R`If the arc length and the area of a sector are $8\pi$ cm and $80\pi$ cm² respectively, then the angle of the sector is`,options:['$36^\circ$','$45^\circ$','$60^\circ$','$72^\circ$'],
+  question:R`If the arc length and the area of a sector are $8\pi$ cm and $80\pi$ cm² respectively, then the angle of the sector is`,options:[R`$36^\circ$`,R`$45^\circ$`,R`$60^\circ$`,R`$72^\circ$`],
   steps:[{title:'Area = ½ r × arc',body:R`$80\pi=\frac12r(8\pi)\Rightarrow r=20$.`,concepts:['sector area']},
     {title:'Angle',try:R`Find $\theta$ in degrees.`,ans:72,body:R`$2\pi(20)\cdot\frac{\theta}{360^\circ}=8\pi\Rightarrow\theta=72^\circ$. Answer <b>D</b>`,concepts:['arc length']}]})
 );

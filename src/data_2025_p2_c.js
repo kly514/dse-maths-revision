@@ -50,7 +50,7 @@ MC(37,{title:'A.S. → G.S. transformations',topic:'Arithmetic & Geometric Seque
     {title:'Statement III',body:R`$p-q=-d$, $q-r=-d$, $r-p=2d$: differences $0$ and $3d$, not constant unless $d=0$ ✗. Answer <b>A</b>`,why:R`"Must be true" means true for <i>every</i> such sequence. One counter-example kills a statement.`,concepts:['properties of A.S. and G.S.']}],
   mistakes:[{t:R`Testing only a constant sequence ($d=0$), where everything looks true.`,tags:['setup']}]}),
 MC(38,{title:'Tangent, diameter and angles',topic:'Basic Properties of Circles',concepts:['angle in alternate segment','angle in semicircle'],pct:45,answer:'A',
-  question:R`In the figure, $AC$ is a diameter of the circle $ABCD$. Denote the point of intersection of $AC$ and $BD$ by $E$. It is given that $TD$ is the tangent to the circle at $D$. If $\angle BEC=96^\circ$ and $\angle CDT=41^\circ$, then $\angle CDE=$`,options:['$47^\circ$','$48^\circ$','$52^\circ$','$55^\circ$'],
+  question:R`In the figure, $AC$ is a diameter of the circle $ABCD$. Denote the point of intersection of $AC$ and $BD$ by $E$. It is given that $TD$ is the tangent to the circle at $D$. If $\angle BEC=96^\circ$ and $\angle CDT=41^\circ$, then $\angle CDE=$`,options:[R`$47^\circ$`,R`$48^\circ$`,R`$52^\circ$`,R`$55^\circ$`],
   steps:[{title:'Alternate segment',body:R`$\angle CAD=\angle CDT=41^\circ$ (∠ in alt. segment).`,concepts:['angle in alternate segment']},
     {title:'Angle in semicircle',body:R`$\angle ADC=90^\circ$, so $\angle ACD=90^\circ-41^\circ=49^\circ$.`,concepts:['angle in semicircle']},
     {title:'Triangle CDE',try:R`$\angle DEC=180^\circ-96^\circ$. Find $\angle CDE$.`,ans:47,body:R`$\angle CED=84^\circ$ (adj. ∠s on st. line), so $\angle CDE=180^\circ-84^\circ-49^\circ=47^\circ$. Answer <b>A</b>`}],
@@ -64,7 +64,7 @@ MC(39,{title:'Trig equation: count roots',topic:'Trigonometry (2D)',concepts:['t
     p.scene=P=>{P.fn(x=>Math.abs(x-90)<1||Math.abs(x-270)<1?NaN:Math.tan(x*Math.PI/180),{color:'#2563eb',w:2.5},[91,269]);[0,Math.SQRT2,-Math.SQRT2].forEach(c=>P.seg([85,c],[275,c],{color:'#f59e0b',dash:true}));
       const rs=[180,180+Math.atan(Math.SQRT2)*180/Math.PI,180-Math.atan(Math.SQRT2)*180/Math.PI];rs.forEach(r=>P.pt([r,Math.tan(r*Math.PI/180)],r.toFixed(1)+'°',{color:'#16a34a'}))}}}),
 MC(40,{title:'Regular tetrahedron: line-plane angle',topic:'3D Trigonometry',concepts:['angle between a line and a plane','regular tetrahedron'],pct:36,answer:'B',
-  question:R`$PQRS$ is a regular tetrahedron. Find the angle between $PQ$ and $\Delta QRS$ correct to the nearest degree.`,options:['$35^\circ$','$55^\circ$','$60^\circ$','$71^\circ$'],
+  question:R`$PQRS$ is a regular tetrahedron. Find the angle between $PQ$ and $\Delta QRS$ correct to the nearest degree.`,options:[R`$35^\circ$`,R`$55^\circ$`,R`$60^\circ$`,R`$71^\circ$`],
   steps:[{title:'Projection of P',body:R`The projection of $P$ on plane $QRS$ is the centroid $G$ of the equilateral $\Delta QRS$. The required angle is $\angle PQG$.`,concepts:['angle between a line and a plane']},
     {title:'QG',body:R`With side $a$: $QG=\frac23\times\frac{\sqrt3}2a=\frac{a}{\sqrt3}$.`,concepts:['regular tetrahedron']},
     {title:'Angle',try:R`$\cos\angle PQG=\dfrac{QG}{PQ}$. Find the angle (nearest degree).`,ans:55,tol:0.01,body:R`$\cos\angle PQG=\frac1{\sqrt3}\Rightarrow\angle PQG\approx54.7^\circ\approx55^\circ$. Answer <b>B</b>`,traps:['rounding']}],
@@ -72,7 +72,7 @@ MC(40,{title:'Regular tetrahedron: line-plane angle',topic:'3D Trigonometry',con
   visual(host,{Three3D,UI}){let parts={};const api=Three3D(host,a=>{const T=a.T;const s=3;const Q=new T.Vector3(0,0,0),R=new T.Vector3(s,0,0),S=new T.Vector3(s/2,0,s*Math.sqrt(3)/2);const G=new T.Vector3(s/2,0,s*Math.sqrt(3)/6);const P=new T.Vector3(G.x,s*Math.sqrt(2/3),G.z);
       const geo=new T.BufferGeometry().setFromPoints([P,Q,R,P,R,S,P,S,Q,Q,R,S]);geo.computeVertexNormals();a.scene.add(new T.Mesh(geo,new T.MeshStandardMaterial({color:0x60a5fa,transparent:true,opacity:.35,side:T.DoubleSide})));
       const L=(pts,c)=>{const l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:c}));a.scene.add(l);return l};
-      L([P,Q,R,P,S,Q],0x1e3a8a);L([R,S],0x1e3a8a);parts.tri=new T.Group();const t1=L([P,G,Q,P],0xdc2626);parts.tri.add(t1);a.scene.add(parts.tri);
+      L([P,Q,R,P,S,Q],0x1e3a8a);L([R,S],0x1e3a8a);parts.tri=new T.Group();const t1=L([P,G,Q,P],0xdc2626);parts.tri.add(t1);a.scene.add(parts.tri);const Cn=new T.Vector3(G.x,P.y/4,G.z);[[P,'P'],[Q,'Q'],[R,'R'],[S,'S']].forEach(([X,t])=>a.label(X,t,{size:0.38,off:X.clone().sub(Cn).normalize().multiplyScalar(0.35)}));a.label(G,'G',{size:0.32,color:'#dc2626',off:new T.Vector3(0.2,-0.05,0.25)});
       a.orbit.target.set(1.5,0.8,0.9);a.orbit.r=8},null);
     UI.hint(host,'Red triangle PQG: P above the centroid G of base QRS. Rotate to see the right angle at G.')}}),
 MC(41,{title:'In-centre of a right triangle',topic:'Centres of a Triangle',concepts:['in-centre','inradius of right triangle'],pct:36,answer:'C',
@@ -83,7 +83,7 @@ MC(41,{title:'In-centre of a right triangle',topic:'Centres of a Triangle',conce
   mistakes:[{t:R`Taking the in-centre as the centroid or circumcentre.`,tags:['formula']}],
   visual(host,{Plot}){const p=Plot(host,{xmin:-3,xmax:24,ymin:-3,ymax:24,equal:true});p.scene=P=>{P.poly([[0,0],[20,0],[0,21]],{fill:'#3b82f6',op:.12,color:'#2563eb'});P.circle([6,6],6,{color:'#dc2626',w:2.5});P.pt([6,6],'I(6, 6)');P.pt([20,0],'U(20, 0)',{ly:16});P.pt([0,21],'V(0, 21)',{lx:34});P.pt([0,0],'O',{color:'var(--ink)',lx:-12,ly:14})}}}),
 MC(42,{title:'Committee: at least one manager',topic:'More about Probability',concepts:['combinations (complement)'],pct:55,answer:'B',
-  question:R`A committee is formed by $2$ managers, $4$ officers and $12$ clerks. If $7$ members are selected from the committee to form a working group consisting of at least $1$ manager, how many different working groups can be formed?`,options:['$16\,016$','$20\,384$','$22\,880$','$31\,824$'],
+  question:R`A committee is formed by $2$ managers, $4$ officers and $12$ clerks. If $7$ members are selected from the committee to form a working group consisting of at least $1$ manager, how many different working groups can be formed?`,options:[R`$16\,016$`,R`$20\,384$`,R`$22\,880$`,R`$31\,824$`],
   steps:[{title:'Complement',body:R`"At least 1 manager" = all groups − groups with no manager.`,concepts:['combinations (complement)']},
     {title:'Count',try:R`Compute $C^{18}_7-C^{16}_7$.`,ans:20384,body:R`$$C^{18}_7-C^{16}_7=31\,824-11\,440=20\,384$$ Answer <b>B</b>`}],
   mistakes:[{t:R`$C^2_1\times C^{17}_6$ double-counts groups with both managers (gives C).`,tags:['setup']}]}),

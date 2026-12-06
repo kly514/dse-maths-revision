@@ -39,7 +39,7 @@ MC24(21,{title:'Rhombus, parallelogram and rectangle',topic:'Congruent & Similar
     {title:'Statement I',body:R`Diagonals $EF$, $DC$ of $EDFC$ bisect each other at $I$: $CI=\frac12CD$, $FI=\frac12EF=\frac12BC$. Since $CD=BC$, $CI=FI$ ✓.`},
     {title:'Statements II and III',body:R`II: $\angle GCH=\angle ACB=\angle BAE$, which equals $\angle ABE$ only for a square ✗.<br>III: $\angle CFH=\angle DEA=90^\circ$, $CF=DE$, $\angle FCH=\angle DBC=\angle ADE$ (alt. ∠s). ASA ✓. Answer <b>B</b>`,concepts:['congruent triangles (ASA)'],traps:['conditions']}]}),
 MC24(22,{title:'Diameters and angles in a circle',topic:'Basic Properties of Circles',concepts:['radii equal (isosceles)','angle sum of triangle'],answer:'B',
-  question:R`In the figure, $ABCDE$ is a circle. $AC$ and $BE$ are diameters of the circle. Let $P$ be the point of intersection of $AC$ and $BD$. If $\angle ABE=46^\circ$ and $\angle DBE=16^\circ$, then $\angle APD=$`,options:['$104^\circ$','$108^\circ$','$120^\circ$','$135^\circ$'],
+  question:R`In the figure, $ABCDE$ is a circle. $AC$ and $BE$ are diameters of the circle. Let $P$ be the point of intersection of $AC$ and $BD$. If $\angle ABE=46^\circ$ and $\angle DBE=16^\circ$, then $\angle APD=$`,options:[R`$104^\circ$`,R`$108^\circ$`,R`$120^\circ$`,R`$135^\circ$`],
   steps:[{title:'Isosceles triangle at the centre',body:R`$AC$ and $BE$ meet at the centre $O$; $OA=OB$, so $\angle BAC=\angle ABE=46^\circ$.`,concepts:['radii equal (isosceles)']},
     {title:'Triangle APB',body:R`$\angle ABP=46^\circ+16^\circ=62^\circ$, so $\angle APB=180^\circ-46^\circ-62^\circ=72^\circ$.`},
     {title:'Adjacent angles on a line',try:R`Find $\angle APD$.`,ans:108,body:R`$\angle APD=180^\circ-72^\circ=108^\circ$. Answer <b>B</b>`}]}),

@@ -57,7 +57,7 @@ MC20(41,{title:'Circle meets line',topic:'Equations of Circles',concepts:['dista
     {title:'Solve',body:R`$(c-56)(c+8)\ge0$: $c\le-8$ or $c\ge56$. Answer <b>D</b>`,concepts:['intersection of line and circle']}],
   visual(host,{Plot,UI}){let c=60;const p=Plot(host,{xmin:-20,xmax:25,ymin:-45,ymax:25,equal:true});p.scene=X=>{X.circle([3,-c/2],Math.sqrt(16+c*c/4),{color:(c-56)*(c+8)>=0?'#16a34a':'#dc2626',w:2});X.line(1,-1,9,{color:'#334155',w:2})};const k=UI.ctrls(host);UI.slider(k,{label:'c',min:-20,max:70,step:1,value:c,on:v=>{c=v;p.draw()}});return {onStep(){p.draw()}}}}),
 MC20(42,{title:'No boys together',topic:'Permutation & Combination',concepts:['gaps method'],answer:'A',
-  question:R`A queue is formed by $6$ boys and $5$ girls. If no boys are next to each other, how many different queues can be formed?`,options:['$86\,400$','$172\,800$','$213\,444$','$39\,916\,800$'],
+  question:R`A queue is formed by $6$ boys and $5$ girls. If no boys are next to each other, how many different queues can be formed?`,options:[R`$86\,400$`,R`$172\,800$`,R`$213\,444$`,R`$39\,916\,800$`],
   steps:[{title:'Girls first',body:R`$5!$ ways, making $6$ gaps.`},
     {title:'Boys fill all 6 gaps',body:R`$6!$ ways. Total $120\times720=86\,400$. Answer <b>A</b>`,concepts:['gaps method']}]}),
 MC20(43,{title:'At most 3 Chinese books',topic:'More about Probability',concepts:['combination','complementary event'],answer:'B',

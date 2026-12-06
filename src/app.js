@@ -153,10 +153,25 @@ const UI={
 /* ===================================================================
    THREE.JS helper with gentle orbit (drag / pinch) + 2D fallback
    =================================================================== */
+
+/* ---- crisp 3D labels: every small canvas label becomes a high-res chip ---- */
+const LBL=new WeakMap();
+(function(){const P=CanvasRenderingContext2D.prototype,ft=P.fillText;P.fillText=function(t,x,y,...r){const c=this.canvas;if(c&&!c.isConnected&&c.width<=256&&c.height<=128)LBL.set(c,{t:String(t),fill:this.fillStyle,font:this.font});return ft.call(this,t,x,y,...r)}})();
+function crispLabel(cv){const L=LBL.get(cv);if(!L||cv.__crisp)return;cv.__crisp=1;const k=4,w=cv.width*k,h=cv.height*k;cv.width=w;cv.height=h;const g=cv.getContext('2d');
+  const m=/(\d+(?:\.\d+)?)px/.exec(L.font),px=(m?+m[1]:40)*k*0.82;const fam=/serif|sans|Times/i.test(L.font)?L.font.replace(/.*\d+px\s*/,''):'serif';
+  g.font=`${/italic/.test(L.font)?'italic ':''}700 ${px}px ${fam}`;const tw=g.measureText(L.t).width;const bw=Math.min(w-8,Math.max(px*1.05,tw+px*0.45)),bh=Math.min(h-8,px*1.2);
+  const x0=(w-bw)/2,y0=(h-bh)/2,r=Math.min(bh/2,bw/2);g.beginPath();g.moveTo(x0+r,y0);g.arcTo(x0+bw,y0,x0+bw,y0+bh,r);g.arcTo(x0+bw,y0+bh,x0,y0+bh,r);g.arcTo(x0,y0+bh,x0,y0,r);g.arcTo(x0,y0,x0+bw,y0,r);g.closePath();
+  const col=typeof L.fill==='string'&&!/^#0f172a$|^#000|black/i.test(L.fill)?L.fill:'#0f172a';
+  g.fillStyle='rgba(255,255,255,0.92)';g.fill();g.lineWidth=k*2.2;g.strokeStyle=col;g.stroke();
+  g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(L.t,w/2,h/2+px*0.04)}
+function patchThree(T){if(T.__lblPatched)return;T.__lblPatched=1;const CT=T.CanvasTexture;
+  T.CanvasTexture=class extends CT{constructor(img,...r){if(img&&img.getContext)crispLabel(img);super(img,...r);this.anisotropy=4;if(T.LinearMipmapLinearFilter)this.minFilter=T.LinearMipmapLinearFilter}};
+  const SM=T.SpriteMaterial;T.SpriteMaterial=class extends SM{constructor(o){super(o);if(o&&o.map&&o.map.image&&o.map.image.__crisp){this.depthTest=false;this.depthWrite=false;this.transparent=true}}};
+  const SP=T.Sprite;T.Sprite=class extends SP{constructor(m){super(m);if(m&&m.map&&m.map.image&&m.map.image.__crisp){this.renderOrder=999;m.sizeAttenuation=false;const im=m.map.image,ar=im.width/im.height,ss=this.scale.set.bind(this.scale),fit=()=>{const k=window.innerWidth<700?0.075:0.06;ss(k*ar,k,1)};this.scale.set=fit;fit()}}}}
 function Three3D(host,build,fallback){
   const box=document.createElement('div');box.className='three';host.appendChild(box);
   if(!window.THREE){box.style.aspectRatio='auto';fallback&&fallback(box);return null}
-  const T=window.THREE;
+  const T=window.THREE;patchThree(T);
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));box.appendChild(renderer.domElement);
   const scene=new T.Scene();const cam=new T.PerspectiveCamera(40,4/3,0.1,200);
   scene.add(new T.AmbientLight(0xffffff,0.65));const dl=new T.DirectionalLight(0xffffff,0.75);dl.position.set(5,10,7);scene.add(dl);
@@ -174,7 +189,7 @@ function Three3D(host,build,fallback){
   cv.addEventListener('wheel',e=>{if(!live&&!e.ctrlKey)return;e.preventDefault();orbit.r=Math.min(40,Math.max(5,orbit.r*(e.deltaY>0?1.1:0.9)))},{passive:false});
   function resize(){const w=box.clientWidth,h=box.clientHeight||w*0.75;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   const ro=window.ResizeObserver?new ResizeObserver(resize):null;ro?ro.observe(box):window.addEventListener('resize',resize);
-  const api={T,scene,cam,orbit,box,tick:null};build(api);resize();
+  const api={T,scene,cam,orbit,box,tick:null,label(p,t,o={}){const cv=document.createElement('canvas');cv.width=o.w||64;cv.height=64;const g=cv.getContext('2d');g.font=(o.italic===false?'':'italic ')+'bold 40px serif';g.fillStyle=o.color||'#0f172a';g.fillText(t,cv.width/2,32);const ar=cv.width/cv.height;const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv)}));const sc=o.size||0.45;sp.scale.set(sc*ar,sc,1);sp.position.copy(p);if(o.off)sp.position.add(o.off);scene.add(sp);return sp}};build(api);resize();
   let alive=true;(function loop(){if(!alive)return;if(!document.body.contains(box)){alive=false;renderer.dispose();ro&&ro.disconnect();return}
     if(spin)orbit.th+=0.004;const {th,ph,r,target}=orbit;cam.position.set(target.x+r*Math.sin(ph)*Math.sin(th),target.y+r*Math.cos(ph),target.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(target);
     api.tick&&api.tick();renderer.render(scene,cam);requestAnimationFrame(loop)})();
@@ -302,7 +317,7 @@ function openQ(id){
   <div class="card qcard">
     <div class="chips"><span class="chip pri">${typeof q.year==='number'?q.year+' DSE':YL(q.year)}</span><span class="chip">Paper ${q.paper}</span><span class="chip">${SECTION_NAME[q.section]||q.section}</span><span class="chip">${qlabel}</span><span class="chip">${q.marks} mark${q.marks>1?'s':''}</span><span class="chip pri">📚 ${esc(q.topic)}</span>${q.selfKey?`<span class="chip" title="No official key was uploaded: this answer was solved by hand, then matched against two published answer keys (dse.best and study-together.com)">🔑 Solved by hand ✓ matches published keys</span>`:''}${q.pct!=null?`<span class="chip" title="Percentage of candidates who chose the correct answer">👥 ${q.pct}% of candidates correct</span>`:''}</div>
     <h2>${qlabel}. ${esc(q.title)}</h2>
-    <div class="qtext" id="qtext">${fmt(q.question)}</div>
+    <div class="qtext" id="qtext">${fmt(q.question)}</div>${(window.FIGS&&FIGS[q.id])?`<figure class="qfig">${FIGS[q.id].map((u,i)=>`<img src="${u}" alt="Original figure ${i+1} from the paper" loading="lazy">`).join('')}<figcaption>📄 Figure from the original paper</figcaption></figure>`:''}
     ${isMC?`<div class="mcopts" id="mcopts">${q.options.map((o,i)=>{const L='ABCD'[i];return `<button class="mcopt" data-o="${L}"><b>${L}</b><span>${fmt(o)}</span></button>`}).join('')}</div><div class="mcfb" id="mcfb"></div>`:''}
     <div class="qtools">
       <button class="btn sm" id="timerBtn" title="Exam-pace timer">⏱ <span id="timerTxt">${Math.round(q.marks*TIME_PER_MARK[q.paper]*10)/10} min</span></button>

@@ -41,7 +41,7 @@ MC20(9,{title:'Cost below selling price',topic:'Percentages',concepts:['profit a
   steps:[{title:'Profit on cost',body:R`$S=1.25C\Rightarrow C=0.8S$`,concepts:['profit and loss']},
     {title:'Compare with S',body:R`$C$ is $20\%$ lower than $S$: $x=20$. Answer <b>A</b>`,traps:['base of %']}]}),
 MC20(10,{title:'Area scale to linear scale',topic:'Areas & Similar Figures',concepts:['scale','ratio of areas'],answer:'B',
-  question:R`The actual area of a golf course is $0.75$ km². If its area on a map is $300$ cm², the scale of the map is`,options:['$1:250$','$1:5000$','$1:62\,500$','$1:25\,000\,000$'],
+  question:R`The actual area of a golf course is $0.75$ km². If its area on a map is $300$ cm², the scale of the map is`,options:['$1:250$','$1:5000$',R`$1:62\,500$`,R`$1:25\,000\,000$`],
   steps:[{title:'Same units',body:R`$0.75\text{ km}^2=0.75\times10^{10}\text{ cm}^2$; area ratio $300:7.5\times10^9=1:2.5\times10^7$.`,concepts:['ratio of areas']},
     {title:'Square root',body:R`Linear scale $1:\sqrt{2.5\times10^7}=1:5000$. Answer <b>B</b>`,concepts:['scale'],traps:['unit conversion']}]}),
 MC20(11,{title:'Joint variation',topic:'Rate, Ratio & Variations',concepts:['joint variation'],answer:'A',

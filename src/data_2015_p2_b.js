@@ -40,7 +40,7 @@ MC15(26,{title:'Circle from centre and a point',topic:'Equations of Circles',con
   question:R`A circle $C$ passes through the point $(0,3)$. If the coordinates of the centre of $C$ are $(-4,3)$, then the equation of $C$ is`,options:[R`$x^2+y^2-8x+6y+9=0$.`,R`$x^2+y^2-8x+6y+16=0$.`,R`$x^2+y^2+8x-6y+9=0$.`,R`$x^2+y^2+8x-6y+16=0$.`],
   steps:[{title:'Radius',body:R`$r=4$: $(x+4)^2+(y-3)^2=16$`,concepts:['equation of circle']},{title:'Expand',body:R`$x^2+y^2+8x-6y+9=0$. Answer <b>C</b>`,traps:['sign of D and E: centre is (−D/2, −E/2)']}]}),
 MC15(27,{title:'Expected gain with dice',topic:'Probability',concepts:['expected value'],answer:'A',
-  question:R`Two fair dice are thrown in a game. If the sum of the two numbers thrown is $7$, $\$36$ will be gained; otherwise, $\$6$ will be gained. Find the expected gain of the game.`,options:['$\\$11$','$\\$12$','$\\$30$','$\\$31$'],
+  question:R`Two fair dice are thrown in a game. If the sum of the two numbers thrown is $7$, $\$36$ will be gained; otherwise, $\$6$ will be gained. Find the expected gain of the game.`,options:[R`$\$11$`,R`$\$12$`,R`$\$30$`,R`$\$31$`],
   steps:[{title:'P(sum 7)',body:R`$\tfrac6{36}=\tfrac16$`},{title:'Expectation',body:R`$36\cdot\tfrac16+6\cdot\tfrac56=6+5=\$11$. Answer <b>A</b>`,concepts:['expected value']}]}),
 MC15(28,{title:'Probability from a bar chart',topic:'Statistics (Charts)',concepts:['bar chart','probability'],answer:'B',
   question:R`The bar chart shows the numbers of keys owned by the students in a class: 1 key: 12, 2 keys: 16, 3 keys: 8, 4 keys: 4, 5 keys: 4. Find the probability that a randomly selected student from the class owns $3$ keys.`,options:[R`$\dfrac15$`,R`$\dfrac2{11}$`,R`$\dfrac4{11}$`,R`$\dfrac9{11}$`],

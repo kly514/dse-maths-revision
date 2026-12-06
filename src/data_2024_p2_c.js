@@ -37,7 +37,7 @@ MC24(37,{title:'Linear programming: find c',topic:'Linear Programming',concepts:
     const c=UI.ctrls(host);const sl=UI.slider(c,{label:'5x−2y',min:-6,max:24,value:-3,on:v=>{k=v;p.draw()}});UI.hint(c,'Slide the red line 5x − 2y = k: it first touches R at (−1, −1).');
     return {onStep(){p.draw()}}}}),
 MC24(38,{title:'Tangent, cyclic quadrilateral, triangle',topic:'Basic Properties of Circles',concepts:['angle in alternate segment','exterior angle of cyclic quadrilateral'],answer:'B',
-  question:R`$TA$ is the tangent to the circle $ABCDE$ at $A$. $BC$ produced and $ED$ produced meet at $P$. If $\angle ACB=43^\circ$, $\angle DAT=55^\circ$ and $\angle CPD=29^\circ$, then $\angle CBE=$`,options:['$64^\circ$','$69^\circ$','$72^\circ$','$78^\circ$'],
+  question:R`$TA$ is the tangent to the circle $ABCDE$ at $A$. $BC$ produced and $ED$ produced meet at $P$. If $\angle ACB=43^\circ$, $\angle DAT=55^\circ$ and $\angle CPD=29^\circ$, then $\angle CBE=$`,options:[R`$64^\circ$`,R`$69^\circ$`,R`$72^\circ$`,R`$78^\circ$`],
   steps:[{title:'Alternate segment',body:R`$\angle ACD=\angle DAT=55^\circ$, so $\angle BCD=43^\circ+55^\circ=98^\circ$ and $\angle PCD=82^\circ$.`,concepts:['angle in alternate segment']},
     {title:'Exterior angle of cyclic quad BCDE',body:R`$\angle PDC=\angle CBE=x$.`,concepts:['exterior angle of cyclic quadrilateral']},
     {title:'Triangle PCD',try:R`Find $x$.`,ans:69,body:R`$29^\circ+82^\circ+x=180^\circ\Rightarrow x=69^\circ$. Answer <b>B</b>`}]}),
@@ -59,7 +59,7 @@ MC24(41,{title:'Centres of an obtuse isosceles triangle',topic:'Centres of a Tri
   steps:[{title:'Shape of the triangle',body:R`$\angle QPR=136^\circ$: obtuse and isosceles with $PQ=PR$.`},
     {title:'Check statements',body:R`I: the centroid is always inside ✓. II: obtuse, so the orthocentre is outside ✓. III: $I$, $J$ lie on the axis of symmetry through $P$, not $Q$ ✗. Answer <b>A</b>`,concepts:['centroid','orthocentre','in-centre','circumcentre'],traps:['misread']}]}),
 MC24(42,{title:'Managers not next to each other',topic:'Permutation & Combination',concepts:['gap method'],answer:'C',
-  question:R`A queue is formed by $2$ managers and $7$ officers. If no managers are next to each other, how many different queues can be formed?`,options:['$80\,640$','$141\,120$','$282\,240$','$362\,880$'],
+  question:R`A queue is formed by $2$ managers and $7$ officers. If no managers are next to each other, how many different queues can be formed?`,options:[R`$80\,640$`,R`$141\,120$`,R`$282\,240$`,R`$362\,880$`],
   steps:[{title:'Arrange officers, fill gaps',body:R`$7!$ ways for officers; $8$ gaps, so $P^8_2=56$ for the managers.`,concepts:['gap method']},
     {title:'Multiply',try:R`Find $7!\times56$.`,ans:282240,body:R`$5040\times56=282\,240$. Answer <b>C</b>`,why:R`Check: $9!-2\cdot8!=362\,880-80\,640=282\,240$ ✓.`}]}),
 MC24(43,{title:'At least one correct',topic:'More about Probability',concepts:['complementary event','independent events'],answer:'D',
