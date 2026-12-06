@@ -19,7 +19,7 @@ Open `index.html` in a browser: no install, no backend. Progress is saved in you
 - 2017: Paper 1 (Q1–19), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
 - 2016: Paper 1 (Q1–20), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
 - 2015: Paper 1 (Q1–19), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
-- 2014: Paper 1 (Q1–19)
+- 2014: Paper 1 (Q1–19), Paper 2 MC (Q1–45, solved by hand, matches published key 45/45)
 
 ## Building
 Question data lives in `src/data_*.js`. Run `cd src && python3 build.py` to rebuild `index.html`.
